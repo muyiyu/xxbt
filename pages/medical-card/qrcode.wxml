@@ -1,0 +1,50 @@
+<!--qrcode.wxml-->
+<view class="container">
+  <view class="qrcode-card">
+    <view class="card-header">
+      <text class="card-title">医疗信息卡二维码</text>
+      <text class="card-subtitle">扫描此二维码可查看您的医疗信息</text>
+    </view>
+    
+    <view class="qrcode-container">
+      <view wx:if="{{showQRCode}}" class="qrcode-wrapper">
+        <!-- 实际应用中这里会显示真实的二维码 -->
+        <view class="qrcode-placeholder">
+          <view class="qrcode-grid">
+            <view wx:for="{{25}}" wx:key="*this" class="qrcode-cell {{index % 3 === 0 ? 'filled' : ''}}"></view>
+          </view>
+          <text class="qrcode-text">医疗信息卡</text>
+        </view>
+        <text class="scan-tip">扫描查看详细信息</text>
+      </view>
+      <view wx:else class="loading-container">
+        <text>正在生成二维码...</text>
+      </view>
+    </view>
+    
+    <view class="patient-info">
+      <text class="patient-name">{{medicalInfo.basicInfo.name}}</text>
+      <text class="patient-details">{{medicalInfo.basicInfo.gender}} | {{medicalInfo.basicInfo.age}}岁 | {{medicalInfo.basicInfo.bloodType}}</text>
+    </view>
+    
+    <view class="emergency-note">
+      <text class="note-title">紧急情况说明</text>
+      <text class="note-content">此二维码包含重要医疗信息，用于紧急情况下医护人员快速了解患者病情。请随身携带。</text>
+    </view>
+  </view>
+  
+  <view class="share-options">
+    <view 
+      wx:for="{{shareOptions}}" 
+      wx:key="id" 
+      class="share-option"
+      data-id="{{item.id}}"
+      bindtap="handleShareOption"
+    >
+      <text class="option-icon">{{item.icon}}</text>
+      <text class="option-name">{{item.name}}</text>
+    </view>
+  </view>
+  
+  <button class="back-button" bindtap="goBack">返回医疗卡</button>
+</view>

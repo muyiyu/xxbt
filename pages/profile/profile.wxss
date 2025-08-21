@@ -1,0 +1,312 @@
+/**profile.wxss**/
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 40rpx 0;
+  background-color: #f6f6f6;
+}
+
+/* 用户信息区域 */
+.profile-header {
+  background-color: #1aad19;
+  padding: 30rpx;
+  color: #fff;
+  border-bottom-left-radius: 30rpx;
+  border-bottom-right-radius: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-container {
+  position: relative;
+  margin-right: 20rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.avatar-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.user-role {
+  display: block;
+  font-size: 24rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  width: fit-content;
+  margin-top: 8rpx;
+}
+
+/* 紧急求助按钮 */
+.emergency-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ff4d4f;
+  color: white;
+  border-radius: 16rpx;
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 77, 79, 0.3);
+}
+
+.emergency-icon {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+}
+
+.emergency-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 卡片通用样式 */
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-subtitle {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.card-action {
+  font-size: 26rpx;
+  color: #1aad19;
+}
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+}
+
+.card-button {
+  background-color: #f0f9eb;
+  color: #1aad19;
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+/* 医疗卡片特殊样式 */
+.medical-card {
+  background-color: #f0f9eb;
+  border-left: 8rpx solid #1aad19;
+}
+
+/* 快捷功能区域 */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx 0;
+}
+
+.quick-action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+  margin-bottom: 20rpx;
+}
+
+.quick-action-icon {
+  position: relative;
+  width: 90rpx;
+  height: 90rpx;
+  background-color: #f0f9eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10rpx;
+  font-size: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.quick-badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  background-color: #ff4d4f;
+  color: #fff;
+  font-size: 20rpx;
+  height: 32rpx;
+  min-width: 32rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6rpx;
+}
+
+.quick-action-name {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 健康数据区域 */
+.health-data {
+  display: flex;
+  justify-content: space-between;
+}
+
+.health-item {
+  flex: 1;
+  text-align: center;
+  padding: 10rpx;
+}
+
+.health-name {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.health-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.health-unit {
+  font-size: 22rpx;
+  color: #999;
+  font-weight: normal;
+  margin-left: 4rpx;
+}
+
+.health-trend {
+  margin-left: 6rpx;
+  font-size: 24rpx;
+}
+
+.health-trend.up {
+  color: #ff4d4f;
+}
+
+.health-trend.down {
+  color: #52c41a;
+}
+
+.health-trend.stable {
+  color: #faad14;
+}
+
+/* 菜单列表 */
+.menu-list {
+  padding: 0 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-name {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  background-color: #ff4d4f;
+  color: #fff;
+  font-size: 20rpx;
+  height: 32rpx;
+  min-width: 32rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6rpx;
+  margin-right: 10rpx;
+}
+
+.arrow {
+  color: #ccc;
+  font-size: 32rpx;
+}
+
+/* 退出按钮 */
+.logout-button {
+  margin: 20rpx;
+}
+
+.logout-button button {
+  background-color: #fff;
+  color: #666;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+}

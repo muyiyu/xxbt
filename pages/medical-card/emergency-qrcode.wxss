@@ -1,0 +1,362 @@
+/**emergency-qrcode.wxss**/
+.container {
+  padding: 40rpx 30rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+@media screen and (max-width: 375px) {
+  .container {
+    padding: 30rpx 20rpx;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .container {
+    padding: 20rpx 16rpx;
+  }
+}
+
+/* 二维码卡片 */
+.qrcode-card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 36rpx;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 6rpx 24rpx rgba(230, 66, 66, 0.15);
+  margin-bottom: 40rpx;
+  border-left: 8rpx solid #e64242;
+}
+
+/* 卡片头部 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36rpx;
+}
+
+.emergency-icon {
+  font-size: 44rpx;
+  margin-right: 16rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #e64242;
+  letter-spacing: 2rpx;
+}
+
+/* 二维码容器 */
+.qrcode-container {
+  display: flex;
+  justify-content: center;
+  margin: 30rpx 0 40rpx;
+  position: relative;
+  width: 100%;
+}
+
+.qrcode {
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+  border: 6rpx solid #fff;
+  max-width: 90%;
+}
+
+@media screen and (max-width: 375px) {
+  .qrcode-card {
+    padding: 40rpx 30rpx;
+  }
+  
+  .emergency-icon {
+    font-size: 40rpx;
+  }
+  
+  .title {
+    font-size: 36rpx;
+  }
+  
+  .qrcode {
+    width: 360rpx;
+    height: 360rpx;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .qrcode-card {
+    padding: 30rpx 24rpx;
+  }
+  
+  .emergency-icon {
+    font-size: 36rpx;
+  }
+  
+  .title {
+    font-size: 32rpx;
+  }
+  
+  .qrcode {
+    width: 300rpx;
+    height: 300rpx;
+  }
+}
+
+/* 患者信息 */
+.patient-info {
+  background-color: #f9f9f9;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  text-align: center;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.patient-name {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+  letter-spacing: 1rpx;
+}
+
+.patient-detail {
+  font-size: 30rpx;
+  color: #666;
+  letter-spacing: 0.5rpx;
+}
+
+/* 说明文字 */
+.instruction {
+  text-align: center;
+  margin-top: 24rpx;
+  background-color: #fff9f9;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.instruction-text {
+  font-size: 28rpx;
+  color: #666;
+  letter-spacing: 0.5rpx;
+  line-height: 1.5;
+}
+
+/* 分享选项 */
+.share-options {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 36rpx;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.06);
+  margin-bottom: 40rpx;
+}
+
+@media screen and (max-width: 375px) {
+  .patient-info {
+    padding: 20rpx;
+  }
+  
+  .patient-name {
+    font-size: 36rpx;
+  }
+  
+  .patient-detail {
+    font-size: 28rpx;
+  }
+  
+  .instruction-text {
+    font-size: 26rpx;
+  }
+  
+  .share-options {
+    padding: 30rpx;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .patient-info {
+    padding: 16rpx;
+  }
+  
+  .patient-name {
+    font-size: 32rpx;
+    margin-bottom: 8rpx;
+  }
+  
+  .patient-detail {
+    font-size: 24rpx;
+  }
+  
+  .instruction-text {
+    font-size: 24rpx;
+  }
+  
+  .share-options {
+    padding: 24rpx;
+  }
+}
+
+.share-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+  text-align: center;
+  position: relative;
+  padding-bottom: 16rpx;
+}
+
+.share-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #e64242;
+  border-radius: 2rpx;
+}
+
+.share-buttons {
+  display: flex;
+  justify-content: space-around;
+  padding: 10rpx 0;
+  flex-wrap: wrap;
+}
+
+.share-button {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  width: 33.33%;
+  line-height: 1.5;
+  position: relative;
+}
+
+.share-button::after {
+  border: none;
+}
+
+.share-icon {
+  font-size: 52rpx;
+  margin-bottom: 12rpx;
+  transition: all 0.3s;
+}
+
+.share-button:active .share-icon {
+  transform: scale(1.1);
+}
+
+.share-button text:last-child {
+  font-size: 26rpx;
+  color: #555;
+  font-weight: 500;
+}
+
+/* 返回按钮 */
+.back-button {
+  background: linear-gradient(to right, #e64242, #ff6b6b);
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 600;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 48rpx;
+  width: 80%;
+  letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 20rpx rgba(230, 66, 66, 0.2);
+  transition: all 0.3s;
+}
+
+.back-button:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 4rpx 10rpx rgba(230, 66, 66, 0.2);
+}
+
+@media screen and (max-width: 375px) {
+  .share-title {
+    font-size: 32rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .share-icon {
+    font-size: 48rpx;
+  }
+  
+  .share-button text:last-child {
+    font-size: 24rpx;
+  }
+  
+  .back-button {
+    font-size: 32rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    width: 85%;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .share-title {
+    font-size: 30rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .share-icon {
+    font-size: 44rpx;
+  }
+  
+  .share-button text:last-child {
+    font-size: 22rpx;
+  }
+  
+  .back-button {
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    width: 90%;
+  }
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 320px) {
+  .qrcode {
+    width: 300rpx;
+    height: 300rpx;
+  }
+  
+  .patient-name {
+    font-size: 32rpx;
+  }
+  
+  .patient-detail {
+    font-size: 24rpx;
+  }
+  
+  .share-buttons {
+    flex-wrap: wrap;
+  }
+  
+  .share-button {
+    width: 50%;
+    margin-bottom: 20rpx;
+  }
+}

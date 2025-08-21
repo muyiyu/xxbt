@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/medical-card/medical-card",
+    "pages/medical-card/edit-card",
+    "pages/medical-card/qrcode",
+    "pages/medical-card/scan-result",
+    "pages/medical-card/emergency-card",
+    "pages/medical-card/emergency-qrcode",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1aad19",
+    "navigationBarTitleText": "慢病信息卡",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#1aad19",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/medical-card/medical-card",
+        "text": "医疗卡",
+        "iconPath": "static/images/medical.png",
+        "selectedIconPath": "static/images/medical-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/images/profile.png",
+        "selectedIconPath": "static/images/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

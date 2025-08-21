@@ -1,0 +1,258 @@
+/**qrcode.wxss**/
+.container {
+  padding: 30rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.qrcode-card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 40rpx;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.card-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #222;
+  display: block;
+  margin-bottom: 12rpx;
+  letter-spacing: 2rpx;
+}
+
+.card-subtitle {
+  font-size: 26rpx;
+  color: #777;
+  letter-spacing: 0.5rpx;
+}
+
+.qrcode-container {
+  display: flex;
+  justify-content: center;
+  margin: 50rpx 0;
+}
+
+.qrcode-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qrcode-placeholder {
+  width: 360rpx;
+  height: 360rpx;
+  background-color: #fff;
+  border: 1rpx solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+  border-radius: 12rpx;
+}
+
+.qrcode-grid {
+  width: 280rpx;
+  height: 280rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.qrcode-cell {
+  width: 56rpx;
+  height: 56rpx;
+  box-sizing: border-box;
+  border: 1rpx solid #f0f0f0;
+}
+
+.qrcode-cell.filled {
+  background-color: #00A3A3;
+}
+
+.qrcode-text {
+  position: absolute;
+  font-size: 24rpx;
+  color: #00A3A3;
+  font-weight: bold;
+  background-color: #fff;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  letter-spacing: 1rpx;
+}
+
+.scan-tip {
+  font-size: 26rpx;
+  color: #777;
+  margin-top: 24rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.loading-container {
+  height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 28rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.patient-info {
+  text-align: center;
+  margin: 20rpx 0 40rpx;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+}
+
+.patient-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #222;
+  display: block;
+  margin-bottom: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+.patient-details {
+  font-size: 28rpx;
+  color: #555;
+  letter-spacing: 0.5rpx;
+}
+
+.emergency-note {
+  background-color: #fff9f0;
+  border-left: 8rpx solid #FF9800;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+.note-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FF9800;
+  display: block;
+  margin-bottom: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+.note-content {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.6;
+  letter-spacing: 0.5rpx;
+}
+
+.share-options {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin: 40rpx 0;
+  flex-wrap: wrap;
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.share-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 33%;
+  margin-bottom: 20rpx;
+  transition: all 0.3s;
+}
+
+.share-option:active {
+  transform: scale(0.95);
+}
+
+.option-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+  background-color: rgba(0, 163, 163, 0.1);
+  color: #00A3A3;
+  width: 90rpx;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.option-name {
+  font-size: 26rpx;
+  color: #555;
+  letter-spacing: 0.5rpx;
+}
+
+.back-button {
+  background-color: #00A3A3;
+  color: #fff;
+  font-size: 30rpx;
+  padding: 20rpx 80rpx;
+  border-radius: 40rpx;
+  margin-top: 20rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 163, 163, 0.2);
+  transition: all 0.3s;
+}
+
+.back-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 163, 163, 0.2);
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 360px) {
+  .container {
+    padding: 20rpx;
+  }
+  
+  .qrcode-card {
+    padding: 30rpx 20rpx;
+  }
+  
+  .qrcode-placeholder {
+    width: 320rpx;
+    height: 320rpx;
+  }
+  
+  .qrcode-grid {
+    width: 240rpx;
+    height: 240rpx;
+  }
+  
+  .qrcode-cell {
+    width: 48rpx;
+    height: 48rpx;
+  }
+  
+  .share-options {
+    padding: 20rpx 10rpx;
+  }
+  
+  .option-icon {
+    width: 80rpx;
+    height: 80rpx;
+    font-size: 40rpx;
+  }
+}

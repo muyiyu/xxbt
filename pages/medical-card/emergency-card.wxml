@@ -1,0 +1,132 @@
+<!--emergency-card.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title-container">
+      <text class="emergency-icon">⚠️</text>
+      <text class="title">紧急医疗信息</text>
+    </view>
+    <view class="subtitle">重要医疗信息一目了然</view>
+  </view>
+  
+  <!-- 紧急医疗信息卡片 -->
+  <view class="emergency-card">
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">基本信息</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="label">姓名</text>
+          <text class="value">{{emergencyInfo.name || '未设置'}}</text>
+          <checkbox-group bindchange="toggleSelection" data-field="name">
+            <checkbox checked="{{selectedFields.name}}" />
+          </checkbox-group>
+        </view>
+        <view class="info-item">
+          <text class="label">性别</text>
+          <text class="value">{{emergencyInfo.gender || '未设置'}}</text>
+          <checkbox-group bindchange="toggleSelection" data-field="gender">
+            <checkbox checked="{{selectedFields.gender}}" />
+          </checkbox-group>
+        </view>
+        <view class="info-item">
+          <text class="label">年龄</text>
+          <text class="value">{{emergencyInfo.age || '未设置'}}</text>
+          <checkbox-group bindchange="toggleSelection" data-field="age">
+            <checkbox checked="{{selectedFields.age}}" />
+          </checkbox-group>
+        </view>
+        <view class="info-item highlight">
+          <text class="label">血型</text>
+          <text class="value">{{emergencyInfo.bloodType || '未设置'}}</text>
+          <checkbox-group bindchange="toggleSelection" data-field="bloodType">
+            <checkbox checked="{{selectedFields.bloodType}}" />
+          </checkbox-group>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 过敏史 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">过敏史</text>
+      </view>
+      <view class="tag-list">
+        <view wx:if="{{!emergencyInfo.allergies || emergencyInfo.allergies.length === 0}}" class="no-data">未设置</view>
+        <view wx:for="{{emergencyInfo.allergies}}" wx:key="*this" class="tag warning">{{item}}</view>
+      </view>
+      <checkbox-group bindchange="toggleSelection" data-field="allergies">
+        <checkbox checked="{{selectedFields.allergies}}" />
+        <text class="checkbox-label">包含过敏史</text>
+      </checkbox-group>
+    </view>
+    
+    <!-- 主要诊断 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">主要诊断</text>
+      </view>
+      <view class="tag-list">
+        <view wx:if="{{!emergencyInfo.mainDiagnosis || emergencyInfo.mainDiagnosis.length === 0}}" class="no-data">未设置</view>
+        <view wx:for="{{emergencyInfo.mainDiagnosis}}" wx:key="*this" class="tag">{{item}}</view>
+      </view>
+      <checkbox-group bindchange="toggleSelection" data-field="mainDiagnosis">
+        <checkbox checked="{{selectedFields.mainDiagnosis}}" />
+        <text class="checkbox-label">包含主要诊断</text>
+      </checkbox-group>
+    </view>
+    
+    <!-- 用药信息 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">重要用药</text>
+      </view>
+      <view class="medication-list">
+        <view wx:if="{{!emergencyInfo.medications || emergencyInfo.medications.length === 0}}" class="no-data">未设置</view>
+        <view wx:for="{{emergencyInfo.medications}}" wx:key="name" class="medication-item">
+          <text class="medication-name">{{item.name}}</text>
+          <text class="medication-detail">{{item.dosage}} | {{item.frequency}}</text>
+        </view>
+      </view>
+      <checkbox-group bindchange="toggleSelection" data-field="medications">
+        <checkbox checked="{{selectedFields.medications}}" />
+        <text class="checkbox-label">包含用药信息</text>
+      </checkbox-group>
+    </view>
+    
+    <!-- 紧急联系人 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">紧急联系人</text>
+      </view>
+      <view class="contact-info">
+        <view wx:if="{{!emergencyInfo.contact || !emergencyInfo.contact.name}}" class="no-data">未设置</view>
+        <view wx:else>
+          <view class="contact-name">{{emergencyInfo.contact.name}} ({{emergencyInfo.contact.relation}})</view>
+          <view class="contact-phone" bindtap="callContact">
+            <text class="phone-icon">📞</text>
+            <text>{{emergencyInfo.contact.phone}}</text>
+          </view>
+        </view>
+      </view>
+      <checkbox-group bindchange="toggleSelection" data-field="contact">
+        <checkbox checked="{{selectedFields.contact}}" />
+        <text class="checkbox-label">包含紧急联系人</text>
+      </checkbox-group>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="import-button" bindtap="importFromMedicalCard">从医疗卡导入</button>
+    <button class="save-button" bindtap="saveEmergencyCard">保存</button>
+  </view>
+  
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">勾选需要包含的信息，点击"保存"生成紧急医疗卡</text>
+  </view>
+</view>

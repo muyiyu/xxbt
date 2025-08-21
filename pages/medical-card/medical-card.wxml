@@ -1,0 +1,217 @@
+<!--medical-card.wxml-->
+<view class="container">
+  <!-- 空状态 -->
+  <view wx:if="{{showEmptyState}}" class="empty-state">
+    <image class="empty-icon" src="/static/images/placeholder.png" mode="aspectFit"></image>
+    <text class="empty-text">您还没有创建医疗信息卡</text>
+    <button class="primary-button" bindtap="createNewCard">
+      <text class="button-text">创建医疗卡</text>
+    </button>
+  </view>
+  
+  <!-- 医疗卡内容 -->
+  <view wx:else class="medical-card">
+    <!-- 顶部标题 -->
+    <view class="top-action-bar">
+      <view class="card-title">我的医疗卡</view>
+    </view>
+    
+    <!-- 紧急医疗信息 -->
+    <view class="card-section emergency-info">
+      <view class="section-header">
+        <text class="section-title">紧急医疗信息</text>
+        <view class="emergency-badge">紧急</view>
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="label">姓名</text>
+          <text class="value">{{medicalInfo.basicInfo.name || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">血型</text>
+          <text class="value">{{medicalInfo.basicInfo.bloodType || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">过敏史</text>
+          <view class="tag-list">
+            <text wx:if="{{!medicalInfo.medicalHistory.allergies || medicalInfo.medicalHistory.allergies.length === 0}}" class="no-data">无</text>
+            <text wx:for="{{medicalInfo.medicalHistory.allergies}}" wx:key="*this" class="tag warning">{{item}}</text>
+          </view>
+        </view>
+        <view class="info-item">
+          <text class="label">紧急联系人</text>
+          <view class="contact-phone emergency-contact" wx:if="{{medicalInfo.contacts.primary}}" bindtap="callContact" data-phone="{{medicalInfo.contacts.primary.phone}}">
+            <text class="phone-icon">📞</text>
+            <text>{{medicalInfo.contacts.primary.name}} {{medicalInfo.contacts.primary.phone}}</text>
+          </view>
+          <text wx:else class="no-data">未设置</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 基本信息 -->
+    <view class="card-section basic-info">
+      <view class="section-header">
+        <text class="section-title">基本信息</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="label">姓名</text>
+          <text class="value">{{medicalInfo.basicInfo.name || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">性别</text>
+          <text class="value">{{medicalInfo.basicInfo.gender || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">年龄</text>
+          <text class="value">{{age || '--'}}岁</text>
+        </view>
+        <view class="info-item">
+          <text class="label">血型</text>
+          <text class="value">{{medicalInfo.basicInfo.bloodType || '--'}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 病史信息 -->
+    <view class="card-section medical-history">
+      <view class="section-header">
+        <text class="section-title">病史信息</text>
+      </view>
+      <view class="info-list">
+        <view class="info-row">
+          <text class="label">主要诊断</text>
+          <view class="tag-list">
+            <text wx:if="{{!medicalInfo.medicalHistory.mainDiagnosis || medicalInfo.medicalHistory.mainDiagnosis.length === 0}}" class="no-data">暂无数据</text>
+            <text wx:for="{{medicalInfo.medicalHistory.mainDiagnosis}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+        <view class="info-row">
+          <text class="label">过敏史</text>
+          <view class="tag-list">
+            <text wx:if="{{!medicalInfo.medicalHistory.allergies || medicalInfo.medicalHistory.allergies.length === 0}}" class="no-data">暂无过敏史</text>
+            <text wx:for="{{medicalInfo.medicalHistory.allergies}}" wx:key="*this" class="tag warning">{{item}}</text>
+          </view>
+        </view>
+        <view class="info-row">
+          <text class="label">手术史</text>
+          <view class="tag-list">
+            <text wx:if="{{!medicalInfo.medicalHistory.surgeries || medicalInfo.medicalHistory.surgeries.length === 0}}" class="no-data">暂无手术史</text>
+            <text wx:for="{{medicalInfo.medicalHistory.surgeries}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 体征信息 -->
+    <view class="card-section vital-signs">
+      <view class="section-header">
+        <text class="section-title">体征信息</text>
+        <text class="update-time">更新于: {{medicalInfo.vitalSigns.updateTime || '未知'}}</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="label">身高</text>
+          <text class="value">{{medicalInfo.basicInfo.height || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">体重</text>
+          <text class="value">{{medicalInfo.basicInfo.weight || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">血压</text>
+          <text class="value">{{medicalInfo.vitalSigns.bloodPressure || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">心率</text>
+          <text class="value">{{medicalInfo.vitalSigns.heartRate || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">血糖</text>
+          <text class="value">{{medicalInfo.vitalSigns.bloodSugar || '--'}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 用药信息 -->
+    <view class="card-section medications">
+      <view class="section-header">
+        <text class="section-title">用药信息</text>
+      </view>
+      <view class="medication-list">
+        <view wx:if="{{!medicalInfo.medications || medicalInfo.medications.length === 0}}" class="no-data-container">
+          <text class="no-data">暂无用药信息</text>
+        </view>
+        <view wx:for="{{medicalInfo.medications}}" wx:key="name" class="medication-item">
+          <view class="medication-name">{{item.name}}</view>
+          <view class="medication-details">
+            <text class="detail-item">{{item.dosage}}</text>
+            <text class="detail-item">{{item.frequency}}</text>
+            <text class="detail-item">{{item.timing}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 紧急联系人 -->
+    <view class="card-section contacts">
+      <view class="section-header">
+        <text class="section-title">紧急联系人</text>
+      </view>
+      <view class="contact-list">
+        <view wx:if="{{!medicalInfo.contacts || (!medicalInfo.contacts.primary && !medicalInfo.contacts.doctor)}}" class="no-data-container">
+          <text class="no-data">暂无紧急联系人</text>
+        </view>
+        <view wx:if="{{medicalInfo.contacts.primary}}" class="contact-item">
+          <view class="contact-header">
+            <text class="contact-name">{{medicalInfo.contacts.primary.name}}</text>
+            <text class="contact-relation">{{medicalInfo.contacts.primary.relation}}</text>
+          </view>
+          <view class="contact-phone" bindtap="callContact" data-phone="{{medicalInfo.contacts.primary.phone}}">
+            <text class="phone-icon">📞</text>
+            <text>{{medicalInfo.contacts.primary.phone}}</text>
+          </view>
+        </view>
+        <view wx:if="{{medicalInfo.contacts.doctor && medicalInfo.contacts.doctor.name}}" class="contact-item">
+          <view class="contact-header">
+            <text class="contact-name">{{medicalInfo.contacts.doctor.name}}</text>
+            <text class="contact-relation">{{medicalInfo.contacts.doctor.hospital}} {{medicalInfo.contacts.doctor.department}}</text>
+          </view>
+          <view class="contact-phone" bindtap="callContact" data-phone="{{medicalInfo.contacts.doctor.phone}}">
+            <text class="phone-icon">📞</text>
+            <text>{{medicalInfo.contacts.doctor.phone}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部操作按钮 -->
+    <view class="action-buttons">
+      <button class="action-button" bindtap="editCard">
+        <view class="icon-circle edit-icon">
+          <text class="iconfont">✏️</text>
+        </view>
+        <text>编辑</text>
+      </button>
+      <button class="action-button" bindtap="showQRCode">
+        <view class="icon-circle qrcode-icon">
+          <text class="iconfont">🔄</text>
+        </view>
+        <text>二维码</text>
+      </button>
+      <button class="action-button" bindtap="createEmergencyCard">
+        <view class="icon-circle emergency-icon">
+          <text class="iconfont">⚠️</text>
+        </view>
+        <text>紧急卡</text>
+      </button>
+      <button class="action-button" bindtap="scanQRCode">
+        <view class="icon-circle scan-icon">
+          <text class="iconfont">📷</text>
+        </view>
+        <text>扫描</text>
+      </button>
+    </view>
+  </view>
+</view>

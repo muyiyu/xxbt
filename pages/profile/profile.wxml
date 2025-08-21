@@ -1,0 +1,113 @@
+<!--profile.wxml-->
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="profile-header">
+    <view class="user-info">
+      <view class="avatar-container">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <button wx:if="{{!hasUserInfo && canIUseGetUserProfile}}" class="avatar-button" bindtap="getUserProfile">
+          点击获取头像
+        </button>
+      </view>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <text class="user-role">{{userInfo.role}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 医疗卡片区域 -->
+  <view class="card medical-card" bindtap="viewMedicalCard">
+    <view class="card-header">
+      <text class="card-title">我的慢病信息卡</text>
+      <view class="card-action" catchtap="editMedicalCard">编辑</view>
+    </view>
+    <view class="card-content">
+      <view class="card-desc">随身携带您的慢病信息，紧急情况下可扫码查看</view>
+      <view class="card-button">查看详情</view>
+    </view>
+  </view>
+  
+  <!-- 紧急求助按钮 -->
+  <view class="emergency-help" bindtap="handleQuickAction" data-id="5">
+    <view class="emergency-icon">🚑</view>
+    <view class="emergency-text">紧急求助</view>
+  </view>
+  
+  <!-- 医疗卡片区域 -->
+  <view class="card medical-card" bindtap="viewMedicalCard">
+    <view class="card-header">
+      <text class="card-title">我的慢病信息卡</text>
+      <view class="card-action" catchtap="editMedicalCard">编辑</view>
+    </view>
+    <view class="card-content">
+      <view class="card-desc">随身携带您的慢病信息，紧急情况下可扫码查看</view>
+      <view class="card-button">查看详情</view>
+    </view>
+  </view>
+  
+  <!-- 快捷功能区域 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">快捷服务</text>
+    </view>
+    <view class="quick-actions">
+      <view 
+        wx:for="{{quickActions}}" 
+        wx:key="id" 
+        wx:if="{{item.id !== 5}}"
+        class="quick-action-item"
+        data-id="{{item.id}}"
+        bindtap="handleQuickAction"
+      >
+        <view class="quick-action-icon">
+          <text>{{item.icon}}</text>
+          <view wx:if="{{item.badge > 0}}" class="quick-badge">{{item.badge}}</view>
+        </view>
+        <text class="quick-action-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 健康数据区域 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">健康数据</text>
+      <view class="card-subtitle">{{healthData.lastUpdate}} 更新</view>
+    </view>
+    <view class="health-data">
+      <view wx:for="{{healthData.items}}" wx:key="name" class="health-item">
+        <view class="health-name">{{item.name}}</view>
+        <view class="health-value">
+          {{item.value}}
+          <text class="health-unit">{{item.unit}}</text>
+          <text class="health-trend {{item.trend}}">
+            {{item.trend === 'up' ? '↑' : (item.trend === 'down' ? '↓' : '→')}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 其他功能菜单 -->
+  <view class="card menu-list">
+    <view 
+      wx:for="{{menuList}}" 
+      wx:key="id" 
+      class="menu-item"
+      data-id="{{item.id}}"
+      bindtap="navigateToMenu"
+    >
+      <view class="menu-icon">{{item.icon}}</view>
+      <text class="menu-name">{{item.name}}</text>
+      <view class="menu-right">
+        <view wx:if="{{item.badge > 0}}" class="badge">{{item.badge}}</view>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="logout-button">
+    <button>退出登录</button>
+  </view>
+</view>

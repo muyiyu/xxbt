@@ -1,0 +1,42 @@
+<!--emergency-qrcode.wxml-->
+<view class="container">
+  <view class="qrcode-card">
+    <view class="header">
+      <text class="emergency-icon">⚠️</text>
+      <text class="title">紧急医疗信息</text>
+    </view>
+    
+    <view class="qrcode-container">
+      <image class="qrcode" src="{{qrCodeUrl}}" mode="aspectFit"></image>
+    </view>
+    
+    <view class="patient-info">
+      <text class="patient-name">{{emergencyInfo.name}}</text>
+      <text class="patient-detail">{{emergencyInfo.gender}} | {{emergencyInfo.age}}岁 | {{emergencyInfo.bloodType}}</text>
+    </view>
+    
+    <view class="instruction">
+      <text class="instruction-text">扫描二维码获取完整紧急医疗信息</text>
+    </view>
+  </view>
+  
+  <view class="share-options">
+    <view class="share-title">分享紧急医疗卡</view>
+    <view class="share-buttons">
+      <button class="share-button" open-type="share">
+        <text class="share-icon">📱</text>
+        <text>微信好友</text>
+      </button>
+      <button class="share-button" bindtap="saveToAlbum">
+        <text class="share-icon">💾</text>
+        <text>保存图片</text>
+      </button>
+      <button class="share-button" bindtap="printQRCode">
+        <text class="share-icon">🖨️</text>
+        <text>打印</text>
+      </button>
+    </view>
+  </view>
+  
+  <button class="back-button" bindtap="navigateBack">返回</button>
+</view>
