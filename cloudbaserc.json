@@ -1,0 +1,22 @@
+{
+  "envId": "tatlin-6g6owcdr840e0401",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    {
+      "name": "cloudbase_module",
+      "timeout": 60,
+      "envVariables": {},
+      "runtime": "Nodejs18.15",
+      "memorySize": 256,
+      "handler": "index.main"
+    },
+    {
+      "name": "deleteUserData",
+      "timeout": 60,
+      "envVariables": {},
+      "runtime": "Nodejs18.15",
+      "memorySize": 256,
+      "handler": "index.main"
+    }
+  ]
+}

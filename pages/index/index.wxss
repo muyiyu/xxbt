@@ -1,0 +1,746 @@
+/**medical-card.wxss**/
+.container {
+  padding: 0;
+  background-color: #F7F9FC;
+  min-height: 100vh;
+  line-height: 1.5;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+/* 无数据状态 */
+.no-data {
+  font-size: 28rpx;
+  color: #999999;
+  font-style: italic;
+}
+
+.no-data-container {
+  padding: 20rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.8;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: #666666;
+  margin-bottom: 60rpx;
+  font-weight: 400;
+  text-align: center;
+}
+
+.primary-button {
+  background-color: #2A7BF6;
+  color: #fff;
+  font-size: 32rpx;
+  padding: 20rpx 60rpx;
+  border-radius: 16rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 16rpx rgba(42, 123, 246, 0.2);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240rpx;
+}
+
+.button-text {
+  margin-left: 8rpx;
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 3rpx 8rpx rgba(42, 123, 246, 0.2);
+  background-color: #1A66D9;
+}
+
+/* 顶部标题 */
+.top-action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 24rpx 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
+.card-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #2A7BF6;
+  border-radius: 2rpx;
+}
+
+/* 数据状态显示 */
+.data-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+
+
+.update-time {
+  display: flex;
+  align-items: center;
+}
+
+.time-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.sync-button:active {
+  transform: scale(0.98);
+  background-color: #1A66D9;
+}
+
+.sync-icon {
+  font-size: 28rpx;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 医疗卡样式 */
+.medical-card {
+  padding: 0 24rpx 40rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-section {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  border-left-width: 8rpx;
+  border-left-style: solid;
+}
+
+/* 特殊卡片样式 */
+.basic-info {
+  border-left-color: #2A7BF6;
+}
+
+.emergency-info {
+  border-left-color: #E53935;
+  background-color: #FFEBEE;
+}
+
+.medical-history {
+  border-left-color: #9C27B0;
+}
+
+.medications {
+  border-left-color: #2196F3;
+}
+
+.vital-signs {
+  border-left-color: #4CAF50;
+}
+
+.contacts {
+  border-left-color: #FF9800;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #E0E0E0;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  position: relative;
+  padding-left: 24rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  height: 32rpx;
+  width: 8rpx;
+  background-color: #2A7BF6;
+  border-radius: 4rpx;
+}
+
+.basic-info .section-title::before { background-color: #2A7BF6; }
+.emergency-info .section-title::before { background-color: #E53935; }
+.medical-history .section-title::before { background-color: #9C27B0; }
+.medications .section-title::before { background-color: #2196F3; }
+.vital-signs .section-title::before { background-color: #4CAF50; }
+.contacts .section-title::before { background-color: #FF9800; }
+
+.emergency-badge {
+  background-color: #E53935;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-weight: 600;
+}
+
+.update-time {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+/* 基本信息网格 */
+.info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -12rpx;
+}
+
+.info-item {
+  width: 50%;
+  margin-bottom: 24rpx;
+  box-sizing: border-box;
+  padding: 0 12rpx;
+}
+
+@media screen and (max-width: 320px) {
+  .info-item {
+    width: 100%;
+  }
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 8rpx;
+  font-weight: 500;
+}
+
+.value {
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: break-all;
+  padding: 4rpx 0;
+}
+
+.value.highlight {
+  color: #2A7BF6;
+  font-weight: 600;
+}
+
+.emergency-info .value {
+  font-weight: 600;
+}
+
+/* 信息列表 */
+.info-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-row {
+  margin-bottom: 20rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.tag {
+  background-color: #EBF3FF;
+  color: #2A7BF6;
+  font-size: 28rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.tag.warning {
+  background-color: #FFEBEE;
+  color: #E53935;
+  font-weight: 600;
+}
+
+/* 用药信息 */
+.medication-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.medication-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #E0E0E0;
+}
+
+.medication-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.medication-item:first-child {
+  padding-top: 0;
+}
+
+.medication-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+}
+
+.medication-details {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  font-size: 28rpx;
+  color: #666666;
+  margin-right: 16rpx;
+  background-color: #F5F5F5;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 联系人 */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #E0E0E0;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-item:first-child {
+  padding-top: 0;
+}
+
+.contact-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+}
+
+.contact-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-right: 16rpx;
+  margin-bottom: 6rpx;
+}
+
+.contact-relation {
+  font-size: 28rpx;
+  color: #666666;
+  background-color: #F5F5F5;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+  margin-bottom: 6rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+.contact-phone {
+  font-size: 30rpx;
+  color: #2A7BF6;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.emergency-contact {
+  color: #E53935;
+  font-size: 32rpx;
+}
+
+.phone-icon {
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  padding: 30rpx 0 60rpx;
+  gap: 24rpx;
+}
+
+.primary-button-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 0 -10rpx;
+}
+
+.secondary-button-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 0 -10rpx;
+  margin-top: 16rpx;
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 0 -10rpx;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  padding: 32rpx 20rpx;
+  border-radius: 20rpx;
+  width: calc(50% - 10rpx);
+  margin: 0 10rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.12);
+  transition: all 0.3s;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  min-height: 160rpx;
+}
+
+/* 主要操作按钮样式 */
+.primary-action {
+  background-color: #fff;
+  color: #333;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  min-height: 180rpx;
+  padding: 36rpx 24rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+.primary-action .icon-circle {
+  background-color: #f8f9fa;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.08);
+}
+
+.primary-action text:last-child {
+  color: #333;
+  font-weight: 600;
+  font-size: 30rpx;
+}
+
+/* 次要操作按钮样式 */
+.secondary-action {
+  background-color: #f8f9fa;
+  min-height: 140rpx;
+  padding: 28rpx 18rpx;
+}
+
+.secondary-action text:last-child {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.action-button:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.action-button:active {
+  transform: translateY(1rpx);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.primary-action:hover {
+  transform: translateY(-3rpx);
+  box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.2);
+  border-color: #e0e0e0;
+}
+
+.primary-action:active {
+  transform: translateY(0rpx);
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
+  background-color: #f8f9fa;
+}
+
+/* 图标圆圈 */
+.icon-circle {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+  transition: all 0.3s;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.edit-icon {
+  background-color: rgba(42, 123, 246, 0.1);
+  color: #2A7BF6;
+}
+
+.qrcode-icon {
+  background-color: rgba(33, 150, 243, 0.1);
+  color: #2196F3;
+}
+
+.emergency-icon {
+  background-color: rgba(229, 57, 53, 0.1);
+  color: #E53935;
+}
+
+.scan-icon {
+  background-color: rgba(156, 39, 176, 0.1);
+  color: #9C27B0;
+}
+
+.test-icon {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4CAF50;
+}
+
+.export-icon {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #FF9800;
+}
+
+.iconfont {
+  font-size: 40rpx;
+}
+
+.action-button text:last-child {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-top: 10rpx;
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 375px) {
+  .action-buttons {
+    gap: 20rpx;
+    padding: 24rpx 0 50rpx;
+  }
+  
+  .button-row,
+  .primary-button-row,
+  .secondary-button-row {
+    gap: 16rpx;
+  }
+  
+  .action-button {
+    padding: 28rpx 16rpx;
+    min-height: 140rpx;
+    border-radius: 16rpx;
+  }
+  
+  .primary-action {
+    min-height: 160rpx;
+    padding: 32rpx 20rpx;
+  }
+  
+  .primary-action text:last-child {
+    font-size: 28rpx;
+  }
+  
+  .icon-circle {
+    width: 80rpx;
+    height: 80rpx;
+  }
+  
+  .iconfont {
+    font-size: 36rpx;
+  }
+  
+  .action-button text:last-child {
+    font-size: 26rpx;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .action-buttons {
+    gap: 16rpx;
+    padding: 20rpx 0 40rpx;
+  }
+  
+  .button-row,
+  .primary-button-row,
+  .secondary-button-row {
+    gap: 12rpx;
+  }
+  
+  .action-button {
+    padding: 24rpx 12rpx;
+    min-height: 120rpx;
+    border-radius: 12rpx;
+  }
+  
+  .primary-action {
+    min-height: 140rpx;
+    padding: 28rpx 16rpx;
+  }
+  
+  .primary-action text:last-child {
+    font-size: 26rpx;
+  }
+  
+  .icon-circle {
+    width: 70rpx;
+    height: 70rpx;
+  }
+  
+  .iconfont {
+    font-size: 32rpx;
+  }
+  
+  .action-button text:last-child {
+    font-size: 24rpx;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-section {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 隐私协议弹窗样式 */
+.privacy-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.privacy-content {
+  width: 640rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.12);
+}
+
+.privacy-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.privacy-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+}
+
+.privacy-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.privacy-btn {
+  flex: 1;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.privacy-btn.primary {
+  background: #2A7BF6;
+  color: #fff;
+}

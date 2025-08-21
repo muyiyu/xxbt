@@ -1,0 +1,992 @@
+/**emergency-qrcode.wxss**/
+@import "../index/index.wxss";
+
+/* 预览界面提醒样式 */
+.preview-notice {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 24rpx;
+  margin: 16rpx 16rpx 0 16rpx;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+
+.preview-text {
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.preview-desc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 26rpx;
+  text-align: center;
+}
+
+/* 页面标题样式已移除 */
+
+/* 医疗卡片预览 - 专业医疗背景 */
+.medical-card-preview {
+  background: 
+    /* 主背景 */
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.95) 50%, rgba(255, 255, 255, 0.98) 100%),
+    /* 装饰图案 */
+    radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.02) 0%, transparent 50%);
+  padding: 16rpx;
+  margin: 16rpx;
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.1),
+    0 2rpx 8rpx rgba(59, 130, 246, 0.05),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  margin-bottom: 20rpx;
+  border: 1rpx solid rgba(59, 130, 246, 0.1);
+  border-radius: 12rpx;
+}
+
+/* 医疗卡预览装饰 */
+.medical-card-preview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6rpx;
+  background: linear-gradient(90deg, 
+    rgba(220, 53, 69, 0.6) 0%, 
+    rgba(59, 130, 246, 0.6) 50%, 
+    rgba(5, 150, 105, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* 身份证式容器 - 医疗主题背景 */
+.id-card-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fbff 0%, #e8f4fd 30%, #dbeafe 70%, #f0f9ff 100%);
+  padding: 16rpx;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 医疗主题背景装饰 */
+.id-card-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    /* 医疗十字图案 */
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+    /* 心电图波形 */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0rpx,
+      transparent 200rpx,
+      rgba(59, 130, 246, 0.05) 200rpx,
+      rgba(59, 130, 246, 0.05) 202rpx
+    );
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 添加边框装饰 */
+.id-card-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 8rpx solid;
+  border-image: linear-gradient(45deg, 
+    rgba(59, 130, 246, 0.3) 0%, 
+    rgba(37, 99, 235, 0.5) 50%, 
+    rgba(29, 78, 216, 0.3) 100%) 1;
+  pointer-events: none;
+}
+
+@keyframes float {
+   0%, 100% { transform: translate(0, 0) rotate(0deg); }
+   50% { transform: translate(-15rpx, -15rpx) rotate(180deg); }
+ }
+
+/* 医疗卡主体 - 专业医疗背景 */
+.medical-card-body {
+  width: 100%;
+  max-width: 750rpx;
+  background: 
+    /* 主背景渐变 */
+    linear-gradient(135deg, #ffffff 0%, #f8fbff 30%, #e8f4fd 70%, #ffffff 100%),
+    /* 顶部医疗标识条 */
+    linear-gradient(to right, #dc3545 0%, #dc3545 100%);
+  background-size: 100% 100%, 100% 80rpx;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat;
+  padding: 30rpx;
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.15),
+    inset 0 2rpx 0 rgba(59, 130, 246, 0.1),
+    inset 0 -2rpx 0 rgba(59, 130, 246, 0.1);
+  display: flex;
+  flex-direction: row;
+  gap: 30rpx;
+  position: relative;
+  margin: 0 auto;
+  border: 2rpx solid rgba(59, 130, 246, 0.2);
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+/* 医疗卡装饰元素 */
+.medical-card-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    /* 微妙的医疗十字图案 */
+    radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.02) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.02) 0%, transparent 40%),
+    /* 心电图波形装饰 */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0rpx,
+      transparent 100rpx,
+      rgba(59, 130, 246, 0.03) 100rpx,
+      rgba(59, 130, 246, 0.03) 102rpx
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 确保内容在装饰之上 */
+.medical-card-body > .left-section,
+.medical-card-body > .right-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* 左侧区域：照片和二维码 */
+.left-section {
+  flex: 0 0 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx;
+}
+
+/* 照片区域 */
+.photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.photo-placeholder {
+  width: 180rpx;
+  height: 240rpx;
+  overflow: hidden;
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.2),
+    0 2rpx 8rpx rgba(59, 130, 246, 0.1),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
+  background: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%),
+    radial-gradient(circle at center, rgba(59, 130, 246, 0.02) 0%, transparent 70%);
+  border: 2rpx solid rgba(59, 130, 246, 0.15);
+  border-radius: 8rpx;
+  position: relative;
+}
+
+/* 照片区域装饰边框 */
+.photo-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, 
+    rgba(220, 53, 69, 0.4) 0%, 
+    rgba(59, 130, 246, 0.4) 50%, 
+    rgba(5, 150, 105, 0.4) 100%);
+  border-radius: 6rpx 6rpx 0 0;
+}
+
+.photo-container {
+  width: 120rpx;
+  height: 120rpx;
+
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.user-photo {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-label {
+  color: #495057;
+  font-size: 24rpx;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 基本信息区域 */
+.basic-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #000;
+  font-family: 'SimSun', serif;
+  font-weight: normal;
+}
+
+.info-value {
+  font-size: 21rpx;
+  color: #000;
+  font-family: 'SimSun', serif;
+  font-weight: normal;
+}
+
+/* 紧急联系人区域 */
+.emergency-contact-section {
+  margin-top: 8rpx;
+  padding: 8rpx 0;
+  text-align: left;
+}
+
+
+
+/* 动画效果 */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 二维码区域 */
+.qrcode-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.qrcode-container {
+  width: 100rpx;
+  height: 100rpx;
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.qrcode {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.qrcode-label {
+  font-size: 20rpx;
+  color: #6c757d;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* 医疗信息区域 */
+
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  padding-bottom: 8rpx;
+
+}
+
+
+
+/* 基本信息网格 */
+.basic-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15rpx;
+}
+
+.info-item {
+  background: rgba(255, 255, 255, 0.9);
+
+  padding: 20rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-item.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.info-item.blood-type {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ff4444;
+}
+
+.info-item.gender {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.info-item.age {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 二维码区域 */
+.qrcode-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.qrcode-container {
+  width: 120rpx;
+  height: 120rpx;
+  background: white;
+  border-radius: 8rpx;
+  padding: 6rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  border: 1rpx solid #e1e5e9;
+}
+
+.qrcode {
+  width: 100%;
+  height: 100%;
+}
+
+.qrcode-label {
+  color: #495057;
+  font-size: 24rpx;
+  font-weight: bold;
+  text-align: center;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* 主要信息网格 */
+.main-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 120rpx;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+  align-items: start;
+}
+
+/* 左列：照片和二维码 */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* 照片区域 */
+.photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo-placeholder {
+  width: 120rpx;
+  height: 160rpx;
+  background: #ffffff;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  border: 2rpx solid #e1e5e9;
+}
+
+.photo-text {
+  font-size: 18rpx;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* 左侧信息区域 */
+.left-info-section {
+  flex: 1;
+}
+
+.all-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  gap: 12rpx 8rpx;
+  padding: 19rpx;
+  align-items: start;
+}
+
+.info-text {
+  font-size: 20rpx;
+  color: #000000;
+  font-weight: 500;
+  line-height: 2.0;
+  text-align: left;
+  margin: 0;
+  padding: 2rpx 4rpx;
+}
+
+
+
+/* 标签列表 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tag {
+  background-color: #e9ecef;
+  color: #495057;
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  font-family: 'SimSun', serif;
+}
+
+/* 诊断列表 */
+.diagnosis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.diagnosis-item {
+  padding: 12rpx 16rpx;
+  background-color: #fff3cd;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #856404;
+  font-family: 'SimSun', serif;
+  border: 1rpx solid #ffeaa7;
+}
+
+/* 用药列表 */
+.medication-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.medication-item {
+  padding: 12rpx 16rpx;
+  background-color: #d1ecf1;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #0c5460;
+  font-family: 'SimSun', serif;
+  border: 1rpx solid #bee5eb;
+}
+
+.no-data {
+  color: #999;
+  font-size: 21rpx;
+  font-style: italic;
+  font-family: 'SimSun', serif;
+}
+
+/* 底部操作区域 */
+.bottom-actions {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* 分享选项 */
+.share-options {
+  display: flex;
+  justify-content: space-around;
+  margin: 16rpx 0;
+  padding: 12rpx;
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.share-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 30rpx;
+  text-align: center;
+  position: relative;
+  padding-bottom: 16rpx;
+  font-family: 'SimSun', serif;
+}
+
+.share-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #007bff;
+
+}
+
+.share-buttons {
+  display: flex;
+  justify-content: space-around;
+  padding: 10rpx 0;
+  flex-wrap: wrap;
+}
+
+.share-button {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  width: 33.33%;
+  line-height: 1.5;
+  position: relative;
+}
+
+.share-button::after {
+  border: none;
+}
+
+.share-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.share-option:active {
+  background-color: rgba(0, 123, 255, 0.1);
+  transform: scale(0.95);
+  border-radius: 8rpx;
+}
+
+.share-icon {
+  font-size: 36rpx;
+  margin-bottom: 6rpx;
+  transition: all 0.3s;
+  color: #007bff;
+}
+
+.share-button:active .share-icon {
+  transform: scale(1.1);
+}
+
+.share-button text:last-child {
+  font-size: 20rpx;
+  color: #495057;
+  font-weight: 500;
+  font-family: 'SimSun', serif;
+}
+
+.share-text {
+  font-size: 24rpx;
+  color: #495057;
+  font-weight: 500;
+  font-family: 'SimSun', serif;
+}
+
+/* 返回按钮 */
+.back-button {
+  background-color: #007bff;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  height: 64rpx;
+  line-height: 64rpx;
+  width: 70%;
+  letter-spacing: 1rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 123, 255, 0.3);
+  transition: all 0.3s;
+  font-family: 'SimSun', serif;
+}
+
+.back-button:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 4rpx 10rpx rgba(0, 123, 255, 0.4);
+  background-color: #0056b3;
+}
+
+/* 图片截选模态对话框样式 */
+.crop-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crop-modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.crop-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 800rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  max-height: 90%;
+}
+
+.crop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+  background-color: #f8f8f8;
+}
+
+.crop-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.crop-close {
+  font-size: 48rpx;
+  color: #999;
+  line-height: 1;
+  padding: 10rpx;
+}
+
+.crop-container {
+  padding: 30rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.crop-image-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 30rpx;
+  background-color: #f5f5f5;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.crop-image {
+  width: 100%;
+  max-height: 400rpx;
+  display: block;
+}
+
+.crop-box {
+  position: absolute;
+  border: 2rpx solid #007aff;
+  background-color: rgba(0, 122, 255, 0.1);
+  cursor: move;
+}
+
+.crop-handle {
+  position: absolute;
+  width: 20rpx;
+  height: 20rpx;
+  background-color: #007aff;
+  border: 2rpx solid white;
+  border-radius: 50%;
+}
+
+.crop-handle-tl {
+  top: -10rpx;
+  left: -10rpx;
+  cursor: nw-resize;
+}
+
+.crop-handle-tr {
+  top: -10rpx;
+  right: -10rpx;
+  cursor: ne-resize;
+}
+
+.crop-handle-bl {
+  bottom: -10rpx;
+  left: -10rpx;
+  cursor: sw-resize;
+}
+
+.crop-handle-br {
+  bottom: -10rpx;
+  right: -10rpx;
+  cursor: se-resize;
+}
+
+.crop-preview {
+  text-align: center;
+  padding: 20rpx;
+  background-color: #f8f8f8;
+  border-radius: 10rpx;
+}
+
+.preview-title {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.preview-image-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.preview-canvas {
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  background-color: white;
+}
+
+.preview-size {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.crop-actions {
+  display: flex;
+  padding: 30rpx;
+  gap: 20rpx;
+  border-top: 1rpx solid #eee;
+  background-color: #f8f8f8;
+}
+
+.crop-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+.crop-btn-cancel {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.crop-btn-confirm {
+  background-color: #007aff;
+  color: white;
+}
+
+@media screen and (max-width: 375px) {
+  .share-title {
+    font-size: 32rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .share-icon {
+    font-size: 48rpx;
+  }
+  
+  .share-button text:last-child {
+    font-size: 24rpx;
+  }
+  
+  .back-button {
+    font-size: 32rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    width: 85%;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .share-title {
+    font-size: 30rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .share-icon {
+    font-size: 44rpx;
+  }
+  
+  .share-button text:last-child {
+    font-size: 22rpx;
+  }
+  
+  .back-button {
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    width: 90%;
+  }
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 320px) {
+  .qrcode {
+    width: 300rpx;
+    height: 300rpx;
+  }
+  
+  .patient-name {
+    font-size: 32rpx;
+  }
+  
+  .patient-detail {
+    font-size: 24rpx;
+  }
+  
+  .share-buttons {
+    flex-wrap: wrap;
+  }
+  
+  .share-button {
+    width: 50%;
+    margin-bottom: 20rpx;
+  }
+}
+
+/* 隐私授权弹窗样式（上传照片前） */
+.privacy-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.privacy-content {
+  position: relative;
+  width: 84%;
+  max-width: 800rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 12rpx 36rpx rgba(0,0,0,0.2);
+  padding: 32rpx;
+}
+
+.privacy-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16rpx;
+}
+
+.privacy-desc {
+  font-size: 26rpx;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+.privacy-actions {
+  display: flex;
+  gap: 16rpx;
+  justify-content: flex-end;
+}
+
+.privacy-btn {
+  padding: 18rpx 26rpx;
+  border-radius: 12rpx;
+  background-color: #f3f4f6;
+  color: #111827;
+  font-size: 28rpx;
+}
+
+.privacy-btn.primary {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.privacy-btn.danger {
+  background-color: #ef4444;
+  color: #fff;
+}

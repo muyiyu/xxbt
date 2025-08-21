@@ -1,0 +1,255 @@
+/**
+ * TabBar 专用样式优化文件
+ * 针对微信小程序原生tabBar的垂直居中和响应式适配
+ */
+
+/* 基础tabBar样式重置 */
+.wx-tabbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  background-color: #FFFFFF;
+  border-top: 1rpx solid #E5E5E5;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.08);
+  height: 98rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* tabBar项目样式 */
+.wx-tabbar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  position: relative;
+  padding: 8rpx 0;
+  box-sizing: border-box;
+}
+
+/* 图标容器 */
+.wx-tabbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+
+/* 文字样式 */
+.wx-tabbar-text {
+  font-size: 20rpx;
+  line-height: 1.2;
+  text-align: center;
+  color: #666666;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24rpx;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 选中状态 */
+.wx-tabbar-item.selected .wx-tabbar-text {
+  color: #2A7BF6;
+  font-weight: 500;
+}
+
+/* 超小屏设备适配 (320px以下) */
+@media screen and (max-width: 320px) {
+  .wx-tabbar {
+    height: 88rpx;
+  }
+  
+  .wx-tabbar-item {
+    padding: 6rpx 0;
+  }
+  
+  .wx-tabbar-icon {
+    width: 40rpx;
+    height: 40rpx;
+    margin-bottom: 2rpx;
+  }
+  
+  .wx-tabbar-text {
+    font-size: 18rpx;
+    min-height: 20rpx;
+  }
+}
+
+/* 小屏设备适配 (321px - 375px) */
+@media screen and (min-width: 321px) and (max-width: 375px) {
+  .wx-tabbar {
+    height: 94rpx;
+  }
+  
+  .wx-tabbar-item {
+    padding: 7rpx 0;
+  }
+  
+  .wx-tabbar-icon {
+    width: 44rpx;
+    height: 44rpx;
+    margin-bottom: 3rpx;
+  }
+  
+  .wx-tabbar-text {
+    font-size: 19rpx;
+    min-height: 22rpx;
+  }
+}
+
+/* 中屏设备适配 (376px - 414px) */
+@media screen and (min-width: 376px) and (max-width: 414px) {
+  .wx-tabbar {
+    height: 98rpx;
+  }
+  
+  .wx-tabbar-item {
+    padding: 8rpx 0;
+  }
+  
+  .wx-tabbar-icon {
+    width: 48rpx;
+    height: 48rpx;
+    margin-bottom: 4rpx;
+  }
+  
+  .wx-tabbar-text {
+    font-size: 20rpx;
+    min-height: 24rpx;
+  }
+}
+
+/* 大屏设备适配 (415px以上) */
+@media screen and (min-width: 415px) {
+  .wx-tabbar {
+    height: 108rpx;
+  }
+  
+  .wx-tabbar-item {
+    padding: 10rpx 0;
+  }
+  
+  .wx-tabbar-icon {
+    width: 52rpx;
+    height: 52rpx;
+    margin-bottom: 6rpx;
+  }
+  
+  .wx-tabbar-text {
+    font-size: 22rpx;
+    min-height: 26rpx;
+  }
+}
+
+/* 高分辨率设备优化 */
+@media (-webkit-min-device-pixel-ratio: 2) {
+  .wx-tabbar {
+    border-top-width: 0.5rpx;
+  }
+  
+  .wx-tabbar-text {
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 3) {
+  .wx-tabbar {
+    border-top-width: 0.33rpx;
+  }
+  
+  .wx-tabbar-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 500;
+  }
+}
+
+/* 横屏适配 */
+@media screen and (orientation: landscape) {
+  .wx-tabbar {
+    height: 88rpx;
+  }
+  
+  .wx-tabbar-item {
+    padding: 6rpx 0;
+  }
+  
+  .wx-tabbar-icon {
+    width: 44rpx;
+    height: 44rpx;
+    margin-bottom: 2rpx;
+  }
+  
+  .wx-tabbar-text {
+    font-size: 18rpx;
+    min-height: 20rpx;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .wx-tabbar {
+    background-color: #1F1F1F;
+    border-top-color: #333333;
+  }
+  
+  .wx-tabbar-text {
+    color: #CCCCCC;
+  }
+  
+  .wx-tabbar-item.selected .wx-tabbar-text {
+    color: #4A90E2;
+  }
+}
+
+/* 无障碍访问优化 */
+.wx-tabbar-item:focus {
+  outline: 2rpx solid #2A7BF6;
+  outline-offset: -2rpx;
+}
+
+/* 动画效果 */
+.wx-tabbar-item {
+  transition: all 0.2s ease-out;
+}
+
+.wx-tabbar-item:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 确保文字始终垂直居中的兜底样式 */
+.wx-tabbar-text {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  vertical-align: middle;
+}
+
+/* 针对特殊设备的额外优化 */
+/* iPhone X系列的安全区域适配 */
+@supports (padding: max(0px)) {
+  .wx-tabbar {
+    padding-bottom: max(8rpx, env(safe-area-inset-bottom));
+  }
+}
+
+/* 折叠屏设备适配 */
+@media screen and (min-width: 768px) {
+  .wx-tabbar {
+    height: 120rpx;
+    max-width: 750rpx;
+    margin: 0 auto;
+  }
+  
+  .wx-tabbar-text {
+    font-size: 24rpx;
+  }
+}

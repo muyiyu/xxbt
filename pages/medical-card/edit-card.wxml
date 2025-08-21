@@ -1,0 +1,442 @@
+<!--edit-card.wxml-->
+<view class="container">
+  <!-- 标签页导航 -->
+  <scroll-view scroll-x class="tab-nav" enable-flex="true">
+    <view class="tab-nav-inner">
+      <view 
+        wx:for="{{tabs}}" 
+        wx:key="id" 
+        class="tab-item {{currentTab === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="switchTab"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+  
+  <!-- 基本信息编辑 -->
+  <view class="tab-content" hidden="{{currentTab !== 'basic'}}" >
+    <!-- 必填项提示 -->
+    <view class="required-hint" >
+      <text class="required-mark">*</text>
+      <text class="hint-text">为必填项</text>
+    </view>
+    <view class="form-group">
+      <view class="section-title">个人基本信息</view>
+      <view class="form-item">
+        <text class="form-label required">姓名</text>
+        <input class="form-input {{inputFocus.basic.name ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.basicInfo.name}}" 
+               data-field="name" 
+               data-section="basic"
+               bindinput="updateBasicInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入姓名" />
+      </view>
+      <view class="form-item">
+        <text class="form-label required">性别</text>
+        <input class="form-input {{inputFocus.basic.gender ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.basicInfo.gender}}" 
+               data-field="gender" 
+               data-section="basic"
+               bindinput="updateBasicInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入性别" />
+      </view>
+      <view class="form-item">
+        <text class="form-label required">出生年月</text>
+        <picker mode="multiSelector" value="{{birthDateIndex}}" range="{{birthDateArray}}" bindchange="updateBirthYearMonth">
+          <view class="picker-view form-input">
+            <text class="{{medicalInfo.basicInfo.birthDate ? '' : 'placeholder'}}">{{medicalInfo.basicInfo.birthDate || '请选择出生年月'}}</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label required">血型</text>
+        <picker wx:if="{{dynamicBloodTypeArray[0].length > 0 && dynamicBloodTypeArray[1].length > 0}}" mode="multiSelector" value="{{bloodTypeIndex}}" range="{{dynamicBloodTypeArray}}" bindchange="updateBloodType" bindcolumnchange="updateBloodTypeColumn">
+          <view class="picker-view form-input">
+            <text class="{{(medicalInfo.basicInfo.aboBloodType && medicalInfo.basicInfo.rhBloodType) ? '' : 'placeholder'}}" style="height: 139rpx; display: block; box-sizing: border-box; width: 227rpx">
+              {{(medicalInfo.basicInfo.aboBloodType && medicalInfo.basicInfo.rhBloodType) ? (medicalInfo.basicInfo.aboBloodType + '型' + medicalInfo.basicInfo.rhBloodType + '性') : '请选择血型'}}
+            </text>
+          </view>
+        </picker>
+        <view wx:else class="picker-view form-input">
+          <text class="placeholder">加载中...</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 病史信息编辑 -->
+  <view class="tab-content" hidden="{{currentTab !== 'history'}}">
+    <!-- 必填项提示 -->
+    <view class="required-hint" >
+      <text class="required-mark">*</text>
+      <text class="hint-text">为必填项</text>
+    </view>
+    <!-- 主要诊断 -->
+    <view class="form-section">
+      <text class="section-title">主要诊断/病史</text>
+      <view class="tag-list">
+        <view 
+          wx:for="{{medicalInfo.medicalHistory.mainDiagnosis}}" 
+          wx:key="*this" 
+          class="tag-item"
+        >
+          <text class="tag">{{item}}</text>
+          <text class="delete-icon" data-type="mainDiagnosis" data-index="{{index}}" bindtap="deleteHistoryItem">×</text>
+        </view>
+      </view>
+      <view class="add-item">
+        <input class="form-input {{inputFocus.history.diagnosis ? 'input-focus' : ''}}" 
+               value="{{newDiagnosis}}" 
+               data-field="diagnosis" 
+               data-section="history"
+               bindinput="inputNewDiagnosis" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="添加诊断/病史" />
+        <button class="add-button" bindtap="addDiagnosis">添加</button>
+      </view>
+    </view>
+    
+    <!-- 过敏史 -->
+    <view class="form-section">
+      <text class="section-title required">过敏史</text>
+      <view class="tag-list">
+        <view 
+          wx:for="{{medicalInfo.medicalHistory.allergies}}" 
+          wx:key="*this" 
+          class="tag-item"
+        >
+          <text class="tag warning">{{item}}</text>
+          <text class="delete-icon" data-type="allergies" data-index="{{index}}" bindtap="deleteHistoryItem">×</text>
+        </view>
+      </view>
+      <view class="add-item">
+        <input class="form-input {{inputFocus.history.allergy ? 'input-focus' : ''}}" 
+               value="{{newAllergy}}" 
+               data-field="allergy" 
+               data-section="history"
+               bindinput="inputNewAllergy" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="添加过敏史（如无过敏，请添加无）" />
+        <button class="add-button" bindtap="addAllergy">添加</button>
+      </view>
+    </view>
+    
+    <!-- 手术史 -->
+    <view class="form-section">
+      <text class="section-title">手术史</text>
+      <view class="tag-list">
+        <view 
+          wx:for="{{medicalInfo.medicalHistory.surgeries}}" 
+          wx:key="*this" 
+          class="tag-item"
+        >
+          <text class="tag">{{item}}</text>
+          <text class="delete-icon" data-type="surgeries" data-index="{{index}}" bindtap="deleteHistoryItem">×</text>
+        </view>
+      </view>
+      <view class="add-item">
+        <input class="form-input {{inputFocus.history.surgery ? 'input-focus' : ''}}" 
+               value="{{newSurgery}}" 
+               data-field="surgery" 
+               data-section="history"
+               bindinput="inputNewSurgery" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="添加手术史" />
+        <button class="add-button" bindtap="addSurgery">添加</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 用药信息编辑 -->
+  <view class="tab-content" hidden="{{currentTab !== 'medications'}}">
+  <!-- 必填项提示 -->
+  <view class="required-hint" >
+      <text class="required-mark">*</text>
+      <text class="hint-text">为必填项</text>
+    </view>
+    <!-- 添加新药物 -->
+    <view class="form-group">
+      <view class="section-title">用药信息管理</view>
+      <view class="form-item">
+        <text class="form-label">药物名称</text>
+        <input class="form-input {{inputFocus.medications.name ? 'input-focus' : ''}}" 
+               value="{{newMedication.name}}" 
+               data-field="name" 
+               data-section="medications"
+               bindinput="updateNewMedication" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入药物名称" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">剂量</text>
+        <input class="form-input {{inputFocus.medications.dosage ? 'input-focus' : ''}}" 
+               value="{{newMedication.dosage}}" 
+               data-field="dosage" 
+               data-section="medications"
+               bindinput="updateNewMedication" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入剂量，如：5mg" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">频次</text>
+        <input class="form-input {{inputFocus.medications.frequency ? 'input-focus' : ''}}" 
+               value="{{newMedication.frequency}}" 
+               data-field="frequency" 
+               data-section="medications"
+               bindinput="updateNewMedication" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入频次，如：每日3次" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">服用时间</text>
+        <input class="form-input {{inputFocus.medications.timing ? 'input-focus' : ''}}" 
+               value="{{newMedication.timing}}" 
+               data-field="timing" 
+               data-section="medications"
+               bindinput="updateNewMedication" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入服用时间，如：饭后" />
+      </view>
+      <view class="add-item">
+        <button class="add-button" bindtap="addMedication">添加药物</button>
+      </view>
+    </view>
+    
+    <!-- 当前用药列表 -->
+    <view class="form-section" wx:if="{{medicalInfo.medications.length > 0}}">
+      <text class="section-title">当前用药列表</text>
+      <view class="medication-list">
+        <view 
+          wx:for="{{medicalInfo.medications}}" 
+          wx:key="name" 
+          class="medication-card"
+        >
+          <view class="medication-header">
+            <text class="medication-name">{{item.name}}</text>
+            <text class="delete-icon" data-index="{{index}}" bindtap="deleteMedication">×</text>
+          </view>
+          <view class="medication-details">
+            <view class="detail-row">
+              <text class="detail-label">剂量：</text>
+              <text class="detail-value">{{item.dosage}}</text>
+            </view>
+            <view class="detail-row">
+              <text class="detail-label">频次：</text>
+              <text class="detail-value">{{item.frequency}}</text>
+            </view>
+            <view class="detail-row" wx:if="{{item.timing}}">
+              <text class="detail-label">时间：</text>
+              <text class="detail-value">{{item.timing}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 体征信息编辑 -->
+  <view class="tab-content" hidden="{{currentTab !== 'vitals'}}">
+  <!-- 必填项提示 -->
+  <view class="required-hint" >
+      <text class="required-mark">*</text>
+      <text class="hint-text">为必填项</text>
+    </view>
+    <!-- 基本体征 -->
+    <view class="form-group">
+      <view class="section-title">基本体征信息</view>
+      <view class="form-item">
+        <text class="form-label">身高 (cm)</text>
+        <input class="form-input {{inputFocus.vitals.height ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.basicInfo.height}}" 
+               data-field="height" 
+               data-section="vitals"
+               bindinput="updatePhysicalInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入身高，如：170" 
+               type="digit" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">体重 (kg)</text>
+        <input class="form-input {{inputFocus.vitals.weight ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.basicInfo.weight}}" 
+               data-field="weight" 
+               data-section="vitals"
+               bindinput="updatePhysicalInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入体重，如：65" 
+               type="digit" />
+      </view>
+    </view>
+    
+    <!-- 生命体征 -->
+    <view class="form-section">
+      <text class="section-title">生命体征监测</text>
+      <view class="form-item">
+        <text class="form-label">血压 (mmHg)</text>
+        <input class="form-input {{inputFocus.vitals.bloodPressure ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.vitalSigns.bloodPressure}}" 
+               data-field="bloodPressure" 
+               data-section="vitals"
+               bindinput="updateVitalSigns" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入血压，如：120/80" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">心率 (次/分)</text>
+        <input class="form-input {{inputFocus.vitals.heartRate ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.vitalSigns.heartRate}}" 
+               data-field="heartRate" 
+               data-section="vitals"
+               bindinput="updateVitalSigns" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入心率，如：72" 
+               type="digit" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">血糖 (mmol/L)</text>
+        <input class="form-input {{inputFocus.vitals.bloodSugar ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.vitalSigns.bloodSugar}}" 
+               data-field="bloodSugar" 
+               data-section="vitals"
+               bindinput="updateVitalSigns" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入血糖，如：5.6" 
+               type="digit" />
+      </view>
+    </view>
+  </view>
+  
+  <!-- 联系人信息编辑 -->
+  <view class="tab-content" hidden="{{currentTab !== 'contacts'}}">
+    <!-- 必填项提示 -->
+    <view class="required-hint" >
+      <text class="required-mark">*</text>
+      <text class="hint-text">为必填项</text>
+    </view>
+    <!-- 紧急联系人 -->
+    <view class="form-section">
+      <text class="section-title">紧急联系人</text>
+      <view class="form-item">
+        <text class="form-label required">姓名</text>
+        <input class="form-input {{inputFocus.contacts.primaryName ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.primary.name}}" 
+               data-type="primary" 
+               data-field="name" 
+               data-section="contacts"
+               data-focus-field="primaryName"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入联系人姓名" />
+      </view>
+      <view class="form-item">
+        <text class="form-label required">关系</text>
+        <input class="form-input {{inputFocus.contacts.primaryRelation ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.primary.relation}}" 
+               data-type="primary" 
+               data-field="relation" 
+               data-section="contacts"
+               data-focus-field="primaryRelation"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入与联系人关系" />
+      </view>
+      <view class="form-item">
+        <text class="form-label required">电话</text>
+        <input class="form-input {{inputFocus.contacts.primaryPhone ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.primary.phone}}" 
+               data-type="primary" 
+               data-field="phone" 
+               data-section="contacts"
+               data-focus-field="primaryPhone"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入联系人电话" 
+               type="number" />
+      </view>
+    </view>
+    
+    <!-- 医生信息 -->
+    <view class="form-section">
+      <text class="section-title">主治医生</text>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input {{inputFocus.contacts.doctorName ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.doctor.name}}" 
+               data-type="doctor" 
+               data-field="name" 
+               data-section="contacts"
+               data-focus-field="doctorName"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入医生姓名" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">医院</text>
+        <input class="form-input {{inputFocus.contacts.doctorHospital ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.doctor.hospital}}" 
+               data-type="doctor" 
+               data-field="hospital" 
+               data-section="contacts"
+               data-focus-field="doctorHospital"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入医院名称" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">科室</text>
+        <input class="form-input {{inputFocus.contacts.doctorDepartment ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.doctor.department}}" 
+               data-type="doctor" 
+               data-field="department" 
+               data-section="contacts"
+               data-focus-field="doctorDepartment"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入科室" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">电话</text>
+        <input class="form-input {{inputFocus.contacts.doctorPhone ? 'input-focus' : ''}}" 
+               value="{{medicalInfo.contacts.doctor.phone}}" 
+               data-type="doctor" 
+               data-field="phone" 
+               data-section="contacts"
+               data-focus-field="doctorPhone"
+               bindinput="updateContactInfo" 
+               bindfocus="handleInputFocus"
+               bindblur="handleInputBlur"
+               placeholder="请输入医生电话" 
+               type="number" />
+      </view>
+    </view>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <view class="save-button-container" wx:if="{{medicalInfo}}">
+    <button class="save-button" bindtap="saveAllInfo">保存信息</button>
+  </view>
+</view>

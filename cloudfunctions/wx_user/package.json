@@ -1,0 +1,9 @@
+{
+  "name": "wx_user",
+  "version": "1.0.0",
+  "description": "微信用户信息获取云模板",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^3.0.1"
+  }
+}

@@ -1,0 +1,94 @@
+<!--hospital.wxml - 我的医院页面模板-->
+<view class="hospital-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的医院</text>
+    <text class="page-subtitle">主治医生信息</text>
+  </view>
+
+  <!-- 有医生信息时显示 -->
+  <view wx:if="{{hasDoctor}}" class="doctor-info-container">
+    <!-- 医生信息卡片 -->
+    <view class="doctor-card">
+      <view class="doctor-header">
+        <view class="doctor-avatar">
+          <text class="doctor-icon">👨‍⚕️</text>
+        </view>
+        <view class="doctor-basic">
+          <text class="doctor-name">{{doctorInfo.name}}</text>
+          <text class="doctor-title">主治医生</text>
+        </view>
+        <view class="edit-btn" bindtap="editDoctorInfo">
+          <text class="edit-icon">✏️</text>
+        </view>
+      </view>
+
+      <view class="doctor-details">
+        <!-- 医院信息 -->
+        <view class="detail-item">
+          <view class="detail-label">
+            <text class="detail-icon">🏥</text>
+            <text class="detail-text">医院</text>
+          </view>
+          <text class="detail-value">{{doctorInfo.hospital || '未填写'}}</text>
+        </view>
+
+        <!-- 科室信息 -->
+        <view class="detail-item">
+          <view class="detail-label">
+            <text class="detail-icon">🏢</text>
+            <text class="detail-text">科室</text>
+          </view>
+          <text class="detail-value">{{doctorInfo.department || '未填写'}}</text>
+        </view>
+
+        <!-- 电话信息 -->
+        <view class="detail-item phone-item">
+          <view class="detail-label">
+            <text class="detail-icon">📞</text>
+            <text class="detail-text">电话</text>
+          </view>
+          <view class="phone-actions">
+            <text class="detail-value phone-number">{{doctorInfo.phone || '未填写'}}</text>
+            <view wx:if="{{doctorInfo.phone}}" class="phone-buttons">
+              <button class="phone-btn copy-btn" bindtap="copyPhone" size="mini">
+                <text class="btn-icon">📋</text>
+                <text class="btn-text">复制</text>
+              </button>
+              <button class="phone-btn call-btn" bindtap="makePhoneCall" size="mini">
+                <text class="btn-icon">📞</text>
+                <text class="btn-text">拨打</text>
+              </button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="quick-actions">
+      <view class="action-title">快捷操作</view>
+      <view class="action-buttons">
+        <button class="action-btn" bindtap="makePhoneCall" disabled="{{!doctorInfo.phone}}">
+          <text class="action-icon">📞</text>
+          <text class="action-text">联系医生</text>
+        </button>
+        <button class="action-btn" bindtap="editDoctorInfo">
+          <text class="action-icon">✏️</text>
+          <text class="action-text">编辑信息</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无医生信息时显示 -->
+  <view wx:else class="empty-state">
+    <view class="empty-icon">🏥</view>
+    <text class="empty-title">暂无医生信息</text>
+    <text class="empty-subtitle">请先在医疗卡中添加主治医生信息</text>
+    <button class="add-doctor-btn" bindtap="addDoctorInfo">
+      <text class="btn-icon">➕</text>
+      <text class="btn-text">添加医生信息</text>
+    </button>
+  </view>
+</view>

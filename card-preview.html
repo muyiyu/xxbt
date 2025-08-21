@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紧急医疗卡预览 - 85.6×54mm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .size-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        .canvas-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 5px;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #1976D2;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .info-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+        .info-card h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .dimension {
+            font-family: monospace;
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">紧急医疗卡预览 - 标准银行卡尺寸</h1>
+        
+        <div class="size-info">
+            <h3>📏 尺寸信息</h3>
+            <p><strong>物理尺寸：</strong><span class="dimension">85.6 × 54 mm</span> (标准银行卡尺寸)</p>
+            <p><strong>Canvas尺寸：</strong><span class="dimension">323 × 204 像素（无边框）</span></p>
+            <p><strong>标准：</strong>符合 ISO/IEC 7810 ID-1 标准</p>
+            <p><strong>比例：</strong>约 1.58:1</p>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="medicalCard" width="323" height="204"></canvas>
+        </div>
+
+        <div class="controls">
+            <button onclick="generateCard()">🎨 生成医疗卡</button>
+            <button onclick="downloadCard()">💾 下载图片</button>
+            <button onclick="showActualSize()">📐 实际尺寸预览</button>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🎯 布局调整</h3>
+                <ul>
+                    <li>Canvas: 800×500 → 323×204 像素</li>
+                    <li>边框: 10px → 5px 边距</li>
+                    <li>字体: 18px → 10px</li>
+                    <li>行距: 40px → 20px</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>📱 媒体元素</h3>
+                <ul>
+                    <li>照片: 60×80 → 96×128 像素（一寸标准）</li>
+                    <li>二维码: 80×80 → 60×60 像素</li>
+                    <li>右侧X: 600 → 200 像素</li>
+                    <li>边框: 已移除</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟医疗卡数据
+        const sampleData = {
+            name: '张三',
+            aboBloodType: 'A',
+            rhBloodType: 'Rh阳',
+            gender: '男',
+            age: '35岁',
+            allergies: '青霉素过敏',
+            medications: '高血压药物',
+            diagnosis: '高血压',
+            surgeries: '无',
+            emergencyContact: '李四 138****1234'
+        };
+        
+        // 格式化血型显示
+        function formatBloodTypeDisplay(data) {
+            if (data.aboBloodType || data.rhBloodType) {
+                const abo = data.aboBloodType || '';
+                const rh = data.rhBloodType || '';
+                if (abo && rh) {
+                    return `${abo}${rh}`;
+                } else if (abo) {
+                    return abo;
+                } else if (rh) {
+                    return rh;
+                }
+            }
+            return '';
+        }
+
+        function generateCard() {
+            const canvas = document.getElementById('medicalCard');
+            const ctx = canvas.getContext('2d');
+            
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制医疗卡
+            drawMedicalCard(ctx, canvas.width, canvas.height);
+        }
+
+        function drawMedicalCard(ctx, canvasWidth, canvasHeight) {
+            // 设置背景（无边框）
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+            
+            // 绘制左侧信息列
+            drawLeftColumn(ctx);
+            
+            // 绘制右侧媒体列
+            drawRightColumn(ctx);
+        }
+
+        function drawLeftColumn(ctx) {
+            const leftMargin = 10;
+            const labelWidth = 30;
+            const valueX = leftMargin + labelWidth + 5;
+            let y = 20;
+            const lineHeight = 20;
+            
+            ctx.fillStyle = '#000000';
+            ctx.font = '10px Arial';
+            
+            // 信息项列表
+            const items = [
+                { label: '姓名:', value: sampleData.name + ' ' + formatBloodTypeDisplay(sampleData) },
+                { label: '性别:', value: sampleData.gender + ' ' + sampleData.age },
+                { label: '过敏:', value: sampleData.allergies },
+                { label: '用药:', value: sampleData.medications },
+                { label: '诊断:', value: sampleData.diagnosis },
+                { label: '手术:', value: sampleData.surgeries },
+                { label: '联系:', value: sampleData.emergencyContact }
+            ];
+            
+            items.forEach(item => {
+                // 绘制标签
+                ctx.fillText(item.label, leftMargin, y);
+                // 绘制值（截断过长文本）
+                const truncatedValue = item.value.length > 12 ? item.value.substring(0, 12) + '...' : item.value;
+                ctx.fillText(truncatedValue, valueX, y);
+                y += lineHeight;
+            });
+        }
+
+        function drawRightColumn(ctx) {
+            const rightX = 200;
+            const photoY = 20;
+            const qrY = 130;
+            const photoWidth = 96;  // 一寸照片标准像素
+            const photoHeight = 128; // 一寸照片标准像素
+            const qrWidth = 60;      // 调整为60×60像素
+            const qrHeight = 60;     // 调整为60×60像素
+            
+            // 绘制照片占位符
+            ctx.strokeStyle = '#cccccc';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(rightX, photoY, photoWidth, photoHeight);
+            
+            // 照片文字
+            ctx.fillStyle = '#666666';
+            ctx.font = '10px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('照片', rightX + photoWidth/2, photoY + photoHeight/2 + 3);
+            
+            // 绘制二维码占位符
+            ctx.strokeRect(rightX, qrY, qrWidth, qrHeight);
+            
+            // 二维码文字
+            ctx.font = '8px Arial';
+            ctx.fillText('二维码', rightX + qrWidth/2, qrY + qrHeight/2 + 2);
+            
+            // 重置文本对齐
+            ctx.textAlign = 'left';
+        }
+
+        function downloadCard() {
+            // 确保医疗卡已经完全绘制
+            generateCard();
+            
+            // 等待一小段时间确保绘制完成
+            setTimeout(() => {
+                const canvas = document.getElementById('medicalCard');
+                const link = document.createElement('a');
+                link.download = 'emergency-medical-card-85.6x54mm.png';
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+                
+                // 显示保存成功提示
+                alert('✅ 医疗卡图片已保存！\n\n图片包含专业医疗背景设计');
+            }, 100);
+        }
+
+        function showActualSize() {
+            const canvas = document.getElementById('medicalCard');
+            const currentWidth = canvas.style.width;
+            
+            if (currentWidth === '85.6mm') {
+                // 恢复原始显示尺寸
+                canvas.style.width = '';
+                canvas.style.height = '';
+            } else {
+                // 显示实际物理尺寸
+                canvas.style.width = '85.6mm';
+                canvas.style.height = '54mm';
+            }
+        }
+
+        // 页面加载时自动生成卡片
+        window.onload = function() {
+            generateCard();
+        };
+    </script>
+</body>
+</html>

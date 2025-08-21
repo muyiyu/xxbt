@@ -1,0 +1,56 @@
+<!--紧急医疗信息卡 - 缩略图版本-->
+<view class="thumbnail-container">
+  <view class="thumbnail-card">
+    <!-- 左侧：照片和二维码 -->
+    <view class="thumbnail-left">
+      <!-- 照片区域 -->
+      <view class="thumbnail-photo-section">
+        <view class="thumbnail-photo">照片</view>
+      </view>
+      
+      <!-- 二维码区域 -->
+      <view class="thumbnail-qrcode-section">
+        <view class="thumbnail-qrcode-container">
+          <image class="thumbnail-qrcode" src="/images/qrcode-placeholder.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 右侧：信息区域 -->
+    <view class="thumbnail-right">
+      <!-- 基本信息网格 -->
+      <view class="thumbnail-basic-grid">
+        <view class="thumbnail-info-item name">{{patientInfo.name || '张三'}}</view>
+        <view class="thumbnail-info-item blood-type">{{displayBloodType || 'A型'}}</view>
+        <view class="thumbnail-info-item gender">{{patientInfo.gender || '男'}}</view>
+        <view class="thumbnail-info-item age">{{patientInfo.age || '35岁'}}</view>
+      </view>
+      
+      <!-- 医疗信息网格 -->
+      <view class="thumbnail-medical-grid">
+        <view class="thumbnail-medical-item">
+          <view class="thumbnail-medical-label">过敏史</view>
+          <view class="thumbnail-medical-value">{{patientInfo.allergies || '青霉素'}}</view>
+        </view>
+        <view class="thumbnail-medical-item">
+          <view class="thumbnail-medical-label">主要诊断</view>
+          <view class="thumbnail-medical-value">{{patientInfo.diagnosis || '高血压'}}</view>
+        </view>
+        <view class="thumbnail-medical-item">
+          <view class="thumbnail-medical-label">重要用药</view>
+          <view class="thumbnail-medical-value">{{patientInfo.medications || '降压药'}}</view>
+        </view>
+        <view class="thumbnail-medical-item">
+          <view class="thumbnail-medical-label">手术史</view>
+          <view class="thumbnail-medical-value">{{patientInfo.surgeries || '无'}}</view>
+        </view>
+        
+        <!-- 紧急联系人 -->
+        <view class="thumbnail-emergency-contact">
+          <view class="thumbnail-emergency-title">紧急联系人</view>
+          <view class="thumbnail-emergency-info">{{patientInfo.emergencyContact || '李四 138****8888'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

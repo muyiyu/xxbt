@@ -1,0 +1,140 @@
+<!--profile.wxml-->
+<view class="container">
+    <!-- 用户信息区域 -->
+    <view class="profile-header" style="width: 595rpx; display: block; box-sizing: border-box; position: relative; left: 84rpx; top: 0rpx">
+      <view class="user-info">
+        <button class="avatar-button" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" style="width: 131rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx; height: 116rpx">
+          <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" style="position: relative; left: 0rpx; top: 11rpx; width: 95rpx; height: 95rpx; display: inline-block; box-sizing: border-box"></image>
+        </button>
+        <view class="user-detail" style="height: 116rpx; display: block; box-sizing: border-box">
+          <text class="nickname" style="position: relative; left: 0rpx; top: 1rpx">{{userInfo.nickName}}</text>
+          <text class="user-role" style="position: relative; left: 0rpx; top: 8rpx">{{userInfo.role}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 医疗卡片区域 -->
+    <view class="card medical-card" bindtap="viewMedicalCard" style="width: 595rpx; display: block; box-sizing: border-box; left: 73rpx; top: 1rpx; position: relative">
+      <view class="card-header">
+        <text class="card-title">我的慢病信息卡</text>
+        <view class="card-action" catchtap="editMedicalCard">编辑</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">随身携带您的慢病信息，紧急情况下可扫码查看</view>
+        
+      </view>
+    </view>
+    
+    <!-- 紧急求助按钮 -->
+    
+    
+    <!-- 快捷功能区域 -->
+    <view wx:if="{{showQuickServices}}" class="card">
+      <view class="card-header">
+        <text class="card-title">快捷服务</text>
+      </view>
+      <view class="quick-actions">
+        <view 
+          wx:for="{{quickActions}}" 
+          wx:key="id" 
+          wx:if="{{item.id !== 5}}"
+          class="quick-action-item"
+          data-id="{{item.id}}"
+          bindtap="handleQuickAction"
+        >
+          <view class="quick-action-icon">
+            <text>{{item.icon}}</text>
+            <view wx:if="{{item.badge > 0}}" class="quick-badge">{{item.badge}}</view>
+          </view>
+          <text class="quick-action-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 健康数据区域 -->
+    <view class="card health-card" style="width: 595rpx; display: block; box-sizing: border-box; position: relative; left: 70rpx; top: 16rpx; height: 820rpx">
+      <view class="card-header">
+        <text class="card-title">健康数据</text>
+        <view class="health-actions">
+          <text class="card-subtitle">{{healthData.lastUpdate}} </text>
+          
+        </view>
+      </view>
+      
+      <!-- 健康数据概览 -->
+      <view wx:if="{{healthData.items.length > 0}}" class="health-overview">
+        <view class="health-summary" style="width: 545rpx; display: flex; box-sizing: border-box; position: relative; left: 5rpx; top: 0rpx; height: 99rpx">
+          <view class="summary-item">
+            <text class="summary-label">今日状态</text>
+            <text class="summary-value {{healthData.todayStatus}}">{{healthData.todayStatusText}}</text>
+          </view>
+          
+        </view>
+      </view>
+      
+      <!-- 健康数据列表 -->
+      <view wx:if="{{healthData.items.length > 0}}" class="health-data" style="width: 545rpx; display: flex; box-sizing: border-box; position: relative; left: 8rpx; top: -4rpx">
+        <view wx:for="{{healthData.items}}" wx:key="name" class="health-item">
+          <view class="health-item-header">
+            <view class="health-name">
+              <text class="health-icon">{{item.icon}}</text>
+              <text>{{item.name}}</text>
+            </view>
+            <view class="health-status {{item.status}}">{{item.statusText}}</view>
+          </view>
+          <view class="health-value-container">
+            <view class="health-value">
+              {{item.value}}
+              <text class="health-unit">{{item.unit}}</text>
+              <text class="health-trend {{item.trend}}">
+                {{item.trend === 'up' ? '↑' : (item.trend === 'down' ? '↓' : '→')}}
+              </text>
+            </view>
+            <view class="health-range">正常范围: {{item.normalRange}}</view>
+          </view>
+          <!-- 趋势图已移除 -->
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view wx:else class="health-empty">
+        <view class="empty-icon">📊</view>
+        <text class="empty-text">暂无健康数据</text>
+        <text class="empty-desc">开始记录您的健康数据，建立个人健康档案</text>
+        <button class="empty-button" bindtap="addHealthData">立即记录</button>
+      </view>
+    </view>
+    
+    <!-- 其他功能菜单 -->
+    <view class="card menu-list" style="width: 595rpx; display: block; box-sizing: border-box; position: relative; left: 70rpx; top: 20rpx">
+      <view 
+        wx:for="{{menuList}}" 
+        wx:key="id" 
+        class="menu-item"
+        data-id="{{item.id}}"
+        bindtap="navigateToMenu"
+       style="width: 577rpx; display: flex; box-sizing: border-box">
+        <view class="menu-icon">{{item.icon}}</view>
+        <text class="menu-name">{{item.name}}</text>
+        <view class="menu-right">
+          <view wx:if="{{item.badge > 0}}" class="badge">{{item.badge}}</view>
+          <text class="arrow">></text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="clearUserInfo" style="width: 577rpx; display: flex; box-sizing: border-box" wx:if="{{isLoggedIn}}">
+        <view class="menu-icon">🗑️</view>
+        <text class="menu-name">清除个人信息</text>
+        <view class="menu-right">
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="login-prompt" style="text-align: center; padding-top: 40rpx;" wx:if="{{!isLoggedIn}}">
+      <button class="login-button" bindtap="handleLogin" style="width: 258rpx; position: relative; left: 0rpx; top: -1022rpx; height: 75rpx; display: block; box-sizing: border-box">点击登录</button>
+    </view>
+
+    <view class="logout-button" wx:if="{{isLoggedIn}}">
+      <button bindtap="handleLogout" style="width: 310rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">退出登录</button>
+    </view>
+</view>

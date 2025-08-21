@@ -1,0 +1,14 @@
+{
+  "name": "medical-card-miniprogram",
+  "version": "1.0.0",
+  "description": "紧急信息卡微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "wx-server-sdk": "^3.0.1"
+  },
+  "author": "",
+  "license": "ISC"
+}

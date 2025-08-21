@@ -1,0 +1,172 @@
+/* 缩略图版本样式 */
+.thumbnail-container {
+  padding: 10rpx;
+  background: linear-gradient(135deg, #ff4444, #ff8800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 缩略图卡片主体 */
+.thumbnail-card {
+  width: 400rpx;
+  height: 250rpx;
+  background: linear-gradient(135deg, #ff4444, #ff8800);
+  border-radius: 12rpx;
+  padding: 15rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: row;
+  gap: 15rpx;
+}
+
+/* 左侧区域：照片和二维码 */
+.thumbnail-left {
+  flex: 0 0 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15rpx;
+}
+
+/* 照片区域 */
+.thumbnail-photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thumbnail-photo {
+  width: 80rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16rpx;
+  color: #666;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 二维码区域 */
+.thumbnail-qrcode-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thumbnail-qrcode-container {
+  width: 60rpx;
+  height: 60rpx;
+  background: white;
+  border-radius: 6rpx;
+  padding: 5rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.thumbnail-qrcode {
+  width: 100%;
+  height: 100%;
+}
+
+/* 右侧信息区域 */
+.thumbnail-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+/* 基本信息网格 */
+.thumbnail-basic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rpx;
+}
+
+.thumbnail-info-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 6rpx;
+  padding: 8rpx;
+  text-align: center;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+  font-size: 16rpx;
+  line-height: 1.2;
+}
+
+.thumbnail-info-item.name {
+  font-weight: bold;
+  color: #333;
+  font-size: 18rpx;
+}
+
+.thumbnail-info-item.blood-type {
+  font-weight: bold;
+  color: #ff4444;
+  font-size: 16rpx;
+}
+
+.thumbnail-info-item.gender {
+  color: #666;
+  font-size: 14rpx;
+}
+
+.thumbnail-info-item.age {
+  color: #666;
+  font-size: 14rpx;
+}
+
+/* 医疗信息网格 */
+.thumbnail-medical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rpx;
+}
+
+.thumbnail-medical-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 6rpx;
+  padding: 6rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail-medical-label {
+  font-size: 12rpx;
+  color: #666;
+  margin-bottom: 2rpx;
+  font-weight: bold;
+}
+
+.thumbnail-medical-value {
+  font-size: 14rpx;
+  color: #333;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+/* 紧急联系人区域 - 跨列显示 */
+.thumbnail-emergency-contact {
+  grid-column: 1 / -1;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 6rpx;
+  padding: 6rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.thumbnail-emergency-title {
+  font-size: 12rpx;
+  color: #666;
+  font-weight: bold;
+  margin-bottom: 2rpx;
+}
+
+.thumbnail-emergency-info {
+  font-size: 14rpx;
+  color: #ff4444;
+  font-weight: bold;
+  line-height: 1.2;
+}

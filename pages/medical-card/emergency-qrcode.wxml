@@ -1,0 +1,121 @@
+<!--emergency-qrcode.wxml-->
+<view class="id-card-container">
+  <!-- 预览界面提醒 -->
+  <view class="preview-notice">
+    <text class="preview-text">📋 医疗卡预览界面</text>
+    <text class="preview-desc">请确认信息无误后保存到相册</text>
+  </view>
+  <!-- 医疗卡片 -->
+  <view class="medical-card-preview" style="height: 512rpx; display: block; box-sizing: border-box; left: 0rpx; top: -16rpx; position: relative">
+    
+    <!-- 主要信息网格 -->
+    <view class="main-info-grid">
+      <!-- 左侧：所有信息 -->
+      <view class="left-info-section" style="height: 443rpx; display: block; box-sizing: border-box; width: 445rpx">
+        <view class="all-info-grid" style="width: 385rpx; display: grid; box-sizing: border-box; height: 100rpx; left: 0rpx; top: 0rpx">
+          <text class="info-text" style="width: 156rpx; display: block; box-sizing: border-box; position: relative; left: 4rpx; top: -10rpx">姓名：{{medicalInfo.name || '未填写'}}</text>
+          <text class="info-text" style="position: relative; left: -193rpx; top: -10rpx; width: 156rpx; display: block; box-sizing: border-box">血型：{{displayBloodType || '未知'}}</text>
+          <text class="info-text" style="width: 156rpx; display: block; box-sizing: content-box; position: relative; left: 4rpx; top: -22rpx">性别：{{medicalInfo.gender || '未填写'}}</text>
+          <text class="info-text" style="position: relative; left: -192rpx; top: -22rpx; width: 148rpx; display: block; box-sizing: content-box">年龄：{{medicalInfo.age || '未知'}}岁</text>
+          <text class="info-text" style="width: 370rpx; display: block; box-sizing: border-box; left: 4rpx; top: -30rpx; height: 84rpx; position: relative">过敏史：{{medicalInfo.allergies || '无'}}</text>
+          <text class="info-text" style="position: relative; left: -374rpx; top: 50rpx; width: 413rpx; display: block; box-sizing: border-box; height: 84rpx">重要用药：{{medicalInfo.medications || '无'}}</text>
+          <text class="info-text" style="position: relative; left: 2rpx; top: -4rpx">主要诊断：{{medicalInfo.mainDiagnosis || '无'}}</text>
+          <text class="info-text" style="position: relative; left: -375rpx; top: 80rpx">手术史：{{medicalInfo.surgeries || '无'}}</text>
+        </view>
+        
+        <!-- 紧急联系人 -->
+        <view class="emergency-contact-section" style="position: relative; left: 36rpx; top: 242rpx">
+          <text class="info-text" style="position: relative; left: 79rpx; top: 45rpx">紧急联系人：{{medicalInfo.emergencyContact.name}}（{{medicalInfo.emergencyContact.relation}}）{{medicalInfo.emergencyContact.phone}}</text>
+        </view>
+      </view>
+      
+      <!-- 右侧：照片和二维码区域 -->
+      <view class="right-column">
+        <!-- 照片区域 -->
+        <view class="photo-section">
+          <view class="photo-placeholder" style="position: relative; left: -34rpx; top: 0rpx; width: 192rpx; height: 206rpx; display: flex; box-sizing: border-box" bindtap="choosePhoto">
+            <image wx:if="{{hasPhoto}}" src="{{photoPath}}" class="photo-image" mode="aspectFill" style="width: 100%; height: 100%; border-radius: 4rpx;"></image>
+            <text wx:else class="photo-text">点击上传照片</text>
+          </view>
+        </view>
+        
+        <!-- 二维码区域 (已隐藏) -->
+        <view class="qrcode-section" wx:if="{{false}}">
+          <view class="qrcode-container" style="position: relative; left: 0rpx; top: 68rpx">
+            <image src="{{miniProgramCodeUrl}}" class="qrcode-image" mode="aspectFit" style="width: 208rpx; display: block; box-sizing: border-box; position: relative; left: -8rpx; top: 334rpx"></image>
+            <text class="qrcode-label" style="position: relative; left: 50rpx; top: 350rpx; font-size: 24rpx; color: #666;">小程序码</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+  
+  <!-- 底部操作区域 -->
+  <view class="bottom-actions">
+    <!-- 分享选项 -->
+    <view class="share-options" style="position: relative; left: 0rpx; top: -21rpx">
+      <view class="share-buttons">
+        <button class="share-button" bindtap="handleSaveToAlbum" style="width: 194rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 0rpx">
+          <text class="share-icon">💾</text>
+          <text>保存图片</text>
+        </button>
+      </view>
+    </view>
+    
+    <button class="back-button" bindtap="navigateBack" style="height: 92rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">返回</button>
+  </view>
+  
+  <!-- Canvas用于生成完整医疗卡图片 -->
+  <canvas canvas-id="medicalCardCanvas" id="medicalCardCanvas"
+            style="width: {{canvasWidth}}px; height: {{canvasHeight}}px; position: absolute; opacity: 0; z-index: -1; left: -9999px;"></canvas>
+  
+  <!-- 图片截选模态对话框 -->
+  <view class="crop-modal" wx:if="{{showCropModal}}">
+    <view class="crop-modal-mask" bindtap="closeCropModal"></view>
+    <view class="crop-modal-content">
+      <view class="crop-header">
+        <text class="crop-title">截选照片区域</text>
+        <text class="crop-close" bindtap="closeCropModal">×</text>
+      </view>
+      
+      <view class="crop-container">
+        <!-- 使用专业的image-cropper组件 -->
+        <image-cropper
+          id="imageCropper"
+          img-src="{{originalImagePath}}"
+          width="{{cropperConfig.width}}"
+          height="{{cropperConfig.height}}"
+          disable-rotate="{{true}}"
+          limit-move="{{true}}"
+          disable-ratio="{{true}}"
+          export-scale="{{cropperConfig.exportScale}}"
+          quality="{{cropperConfig.quality}}"
+          min-scale="{{cropperConfig.minScale}}"
+          max-scale="{{cropperConfig.maxScale}}"
+          bind:load="onCropperLoad"
+          bind:imageload="onCropperImageLoad"
+        ></image-cropper>
+      </view>
+      
+      <view class="crop-actions">
+        <button class="crop-btn crop-btn-cancel" bindtap="cancelCrop">取消上传</button>
+        <button class="crop-btn crop-btn-confirm" bindtap="confirmCrop">确认裁剪</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私授权弹窗（上传照片前） -->
+  <view wx:if="{{showPrivacy}}" class="privacy-modal">
+    <view class="privacy-mask"></view>
+    <view class="privacy-content">
+      <view class="privacy-title">隐私协议{{privacyContractName ? ('（' + privacyContractName + '）') : ''}}</view>
+      <view class="privacy-desc">为了保护您的隐私和数据安全，我们将在上传照片前征得您的同意。</view>
+      <view class="privacy-actions">
+        <button class="privacy-btn" bindtap="handleOpenPrivacyContract">查看隐私协议</button>
+        <button class="privacy-btn primary" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="handleAgreePrivacyAuthorization" bindtap="handleAgreePrivacyAuthorization">同意</button>
+        <button class="privacy-btn danger" bindtap="handleDisagreePrivacyAuthorization">拒绝</button>
+      </view>
+    </view>
+  </view>
+</view>

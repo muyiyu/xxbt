@@ -1,0 +1,155 @@
+<!--scan-result.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text>正在加载医疗信息...</text>
+  </view>
+  
+  <!-- 医疗信息展示 -->
+  <block wx:else>
+    <view class="emergency-header">
+      <text class="emergency-title">紧急医疗信息</text>
+      <text class="emergency-subtitle">此信息用于紧急医疗救助</text>
+    </view>
+    
+    <!-- 紧急操作按钮 -->
+    <view class="emergency-actions">
+      <view 
+        wx:for="{{emergencyActions}}" 
+        wx:key="id" 
+        class="action-item"
+        data-id="{{item.id}}"
+        bindtap="handleEmergencyAction"
+      >
+        <text class="action-icon">{{item.icon}}</text>
+        <text class="action-name">{{item.name}}</text>
+      </view>
+    </view>
+    
+    <!-- 基本信息 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">基本信息</text>
+      </view>
+      <view class="patient-info">
+        <view class="patient-header">
+          <text class="patient-name">{{medicalInfo.basicInfo.name}}</text>
+          <text class="patient-basic">{{medicalInfo.basicInfo.gender}} | {{medicalInfo.basicInfo.age}}岁</text>
+        </view>
+        <view class="info-grid">
+          <view class="info-item">
+            <text class="label">血型</text>
+            <text class="value">{{displayBloodType || '未填写'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">体重</text>
+            <text class="value">{{medicalInfo.basicInfo.weight}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">身高</text>
+            <text class="value">{{medicalInfo.basicInfo.height}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 紧急医疗信息 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">重要医疗信息</text>
+      </view>
+      
+      <!-- 过敏信息 -->
+      <view class="warning-section" wx:if="{{medicalInfo.medicalHistory.allergies.length > 0}}">
+        <text class="warning-title">⚠️ 过敏信息</text>
+        <view class="tag-list">
+          <text wx:for="{{medicalInfo.medicalHistory.allergies}}" wx:key="*this" class="tag warning">{{item}}</text>
+        </view>
+      </view>
+      
+      <!-- 主要诊断 -->
+      <view class="info-section">
+        <text class="section-title">主要诊断/病史</text>
+        <view class="tag-list">
+          <text wx:for="{{medicalInfo.medicalHistory.mainDiagnosis}}" wx:key="*this" class="tag">{{item}}</text>
+        </view>
+      </view>
+      
+      <!-- 手术史 -->
+      <view class="info-section" wx:if="{{medicalInfo.medicalHistory.surgeries.length > 0}}">
+        <text class="section-title">手术史</text>
+        <view class="tag-list">
+          <text wx:for="{{medicalInfo.medicalHistory.surgeries}}" wx:key="*this" class="tag">{{item}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 用药信息 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">当前用药</text>
+      </view>
+      <view class="medication-list">
+        <view 
+          wx:for="{{medicalInfo.medications}}" 
+          wx:key="name" 
+          class="medication-item"
+        >
+          <view class="medication-name">{{item.name}}</view>
+          <view class="medication-details">
+            <text class="detail-item">{{item.dosage}}</text>
+            <text class="detail-item">{{item.frequency}}</text>
+            <text class="detail-item">{{item.timing}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 最近体征 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">最近体征</text>
+        <text class="update-time">更新于: {{medicalInfo.vitalSigns.updateTime}}</text>
+      </view>
+      <view class="vitals-grid">
+        <view class="vital-item">
+          <text class="vital-label">血压</text>
+          <text class="vital-value">{{medicalInfo.vitalSigns.bloodPressure}}</text>
+        </view>
+        <view class="vital-item">
+          <text class="vital-label">心率</text>
+          <text class="vital-value">{{medicalInfo.vitalSigns.heartRate}}</text>
+        </view>
+        <view class="vital-item">
+          <text class="vital-label">血糖</text>
+          <text class="vital-value">{{medicalInfo.vitalSigns.bloodSugar}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 紧急联系人 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">紧急联系人</text>
+      </view>
+      <view class="contact-list">
+        <view class="contact-item">
+          <view class="contact-header">
+            <text class="contact-name">{{medicalInfo.contacts.primary.name}}</text>
+            <text class="contact-relation">{{medicalInfo.contacts.primary.relation}}</text>
+          </view>
+          <view class="contact-phone">{{medicalInfo.contacts.primary.phone}}</view>
+        </view>
+    <view class="contact-item" wx:if="{{medicalInfo.contacts.doctor && medicalInfo.contacts.doctor.name}}">
+      <view class="contact-header">
+        <text class="contact-name">{{medicalInfo.contacts.doctor.name}}</text>
+        <text class="contact-relation">{{medicalInfo.contacts.doctor.hospital}} {{medicalInfo.contacts.doctor.department}}</text>
+      </view>
+      <view class="contact-phone">{{medicalInfo.contacts.doctor.phone}}</view>
+    </view>
+      </view>
+    </view>
+  </block>
+  
+  <button class="back-button" bindtap="goBack">返回</button>
+</view>

@@ -1,0 +1,152 @@
+/* components/image-cropper/image-cropper.wxss */
+.image-cropper {
+  position: relative;
+  background-color: #000;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.cropper-canvas {
+  display: block;
+  background-color: transparent;
+}
+
+.temp-canvas {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  visibility: hidden;
+}
+
+.cropper-tools {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+}
+
+.tool-btn {
+  padding: 10px 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 14px;
+  text-align: center;
+  min-width: 60px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tool-btn:active {
+  transform: scale(0.95);
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.tool-btn.primary {
+  background-color: rgba(0, 122, 255, 0.8);
+  border-color: rgba(0, 122, 255, 0.3);
+}
+
+.tool-btn.primary:active {
+  background-color: rgba(0, 122, 255, 1);
+}
+
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 16px;
+  z-index: 5;
+}
+
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #999;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 裁剪框样式通过canvas绘制，这里定义一些辅助样式 */
+.cropper-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.crop-box {
+  position: absolute;
+  border: 2px solid #fff;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+}
+
+.crop-box::before,
+.crop-box::after {
+  content: '';
+  position: absolute;
+  background-color: #fff;
+}
+
+/* 裁剪框角点样式 */
+.crop-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  pointer-events: none;
+}
+
+.crop-corner.top-left {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.crop-corner.top-right {
+  top: -3px;
+  right: -3px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.crop-corner.bottom-left {
+  bottom: -3px;
+  left: -3px;
+  border-right: none;
+  border-top: none;
+}
+
+.crop-corner.bottom-right {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .cropper-tools {
+    bottom: 15px;
+    gap: 10px;
+  }
+  
+  .tool-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    min-width: 50px;
+  }
+}

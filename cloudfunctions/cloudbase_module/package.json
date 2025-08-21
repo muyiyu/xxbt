@@ -1,0 +1,9 @@
+{
+  "name": "cloudbase_module",
+  "version": "1.0.0",
+  "description": "官方 wx_user 云模板入口函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^3.0.1"
+  }
+}

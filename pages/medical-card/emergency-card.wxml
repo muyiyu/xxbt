@@ -1,0 +1,171 @@
+<!--emergency-card.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title-container">
+      <text class="emergency-icon">⚠️</text>
+      <text class="title">紧急医疗信息</text>
+    </view>
+    <view class="subtitle">重要医疗信息一目了然</view>
+  </view>
+  
+  <!-- 紧急医疗信息卡片 -->
+  <view class="emergency-card">
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">基本信息</text>
+      </view>
+      
+      <view class="basic-info-grid">
+        <!-- 左栏 -->
+        <view class="basic-info-column">
+          <!-- 姓名 -->
+          <view class="medical-summary-item">
+            <view class="summary-header">
+              <text class="summary-title">姓名</text>
+              <text class="summary-badge required">必填</text>
+            </view>
+            <view class="basic-info-content">
+              <text class="basic-info-value">{{emergencyInfo.name || '未设置'}}</text>
+            </view>
+          </view>
+          
+          <!-- 年龄 -->
+          <view class="medical-summary-item">
+            <view class="summary-header">
+              <text class="summary-title">年龄</text>
+              <text class="summary-badge required">必填</text>
+            </view>
+            <view class="basic-info-content">
+              <text class="basic-info-value">{{emergencyInfo.age || '未设置'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 右栏 -->
+        <view class="basic-info-column">
+          <!-- 性别 -->
+          <view class="medical-summary-item">
+            <view class="summary-header">
+              <text class="summary-title">性别</text>
+              <text class="summary-badge required">必填</text>
+            </view>
+            <view class="basic-info-content">
+              <text class="basic-info-value">{{emergencyInfo.gender || '未设置'}}</text>
+            </view>
+          </view>
+          
+          <!-- 血型 -->
+          <view class="medical-summary-item">
+            <view class="summary-header">
+              <text class="summary-title">血型</text>
+              <text class="summary-badge important">重要</text>
+            </view>
+            <view class="basic-info-content highlight">
+              <text class="basic-info-value">{{displayBloodType || '未设置'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 医疗信息汇总 -->
+    <view class="info-section">
+    <view class="section-header">
+        <text class="section-title">医疗信息</text>
+        <text class="section-note">请勾选最近更新的、关键性的医疗信息</text>
+    </view>
+      
+      <!-- 过敏史 -->
+      <view class="medical-summary-item">
+        <view class="summary-header">
+          <text class="summary-title">过敏史</text>
+          <text class="summary-badge warning">重要</text>
+        </view>
+        <view class="tag-list">
+          <view wx:if="{{!emergencyInfo.allergies || emergencyInfo.allergies.length === 0}}" class="no-data">未设置</view>
+          <view wx:for="{{emergencyInfo.allergies}}" wx:key="*this" class="tag warning">{{item}}</view>
+        </view>
+      </view>
+      
+      <!-- 主要诊断 -->
+    <view class="medical-summary-item">
+        <view class="summary-header">
+            <text class="summary-title">主要诊断</text>
+            <text class="summary-badge diagnosis">诊断</text>
+        </view>
+        <view class="diagnosis-list">
+            <view wx:if="{{!emergencyInfo.mainDiagnosis || emergencyInfo.mainDiagnosis.length === 0}}" class="no-data">未设置</view>
+            <view wx:for="{{emergencyInfo.mainDiagnosis}}" wx:key="*this" class="diagnosis-item">
+                <text class="diagnosis-name">{{item}}</text>
+                <checkbox class="diagnosis-checkbox" value="{{index}}" checked="{{selectedDiagnosis[index]}}" bindchange="toggleDiagnosisSelection" bindtap="toggleDiagnosisSelection" data-index="{{index}}" />
+            </view>
+        </view>
+        
+    </view>
+      
+      <!-- 手术史 -->
+      <view class="medical-summary-item">
+        <view class="summary-header">
+          <text class="summary-title">手术史</text>
+          <text class="summary-badge surgery">手术</text>
+        </view>
+        <view class="surgery-list">
+          <view wx:if="{{!emergencyInfo.surgeries || emergencyInfo.surgeries.length === 0}}" class="no-data">未设置</view>
+          <view wx:for="{{emergencyInfo.surgeries}}" wx:key="*this" class="surgery-item">
+            <text class="surgery-name">{{item}}</text>
+            <checkbox class="surgery-checkbox" value="{{index}}" checked="{{selectedSurgeries[index]}}" bindchange="toggleSurgerySelection" bindtap="toggleSurgerySelection" data-index="{{index}}"/>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 重要用药 -->
+      <view class="medical-summary-item">
+        <view class="summary-header">
+          <text class="summary-title">重要用药</text>
+          <text class="summary-badge medication">用药</text>
+        </view>
+        <view class="diagnosis-list">
+          <view wx:if="{{!emergencyInfo.medications || emergencyInfo.medications.length === 0}}" class="no-data">未设置</view>
+          <view wx:for="{{emergencyInfo.medications}}" wx:key="name" class="diagnosis-item">
+              <text class="diagnosis-name">{{item.name}}</text>
+              <checkbox class="diagnosis-checkbox" value="{{index}}" checked="{{selectedMedications[index]}}" bindchange="toggleMedicationSelection" data-index="{{index}}" bindtap="toggleMedicationSelection"/>
+            </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 紧急联系人 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title required">紧急联系人</text>
+      </view>
+      <view class="contact-info">
+        <view wx:if="{{!emergencyInfo.contact || !emergencyInfo.contact.name}}" class="no-data">未设置</view>
+        <view wx:else>
+          <view class="contact-name">{{emergencyInfo.contact.name}} ({{emergencyInfo.contact.relation}})</view>
+          <view class="contact-phone" bindtap="callContact">
+            <text class="phone-icon">📞</text>
+            <text>{{emergencyInfo.contact.phone}}</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+  
+  <!-- 底部操作区域 -->
+  <view class="bottom-actions">
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="save-button" bindtap="saveEmergencyCard">保存</button>
+    </view>
+    
+    <!-- 底部提示 -->
+    <view class="footer-tip">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">信息已自动从医疗卡同步，可选择包含其他信息。点击"保存"生成紧急医疗卡</text>
+    </view>
+  </view>
+</view>
